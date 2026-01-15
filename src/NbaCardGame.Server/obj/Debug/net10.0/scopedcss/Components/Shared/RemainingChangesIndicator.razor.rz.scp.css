@@ -1,0 +1,32 @@
+.remaining-changes-indicator[b-fscfr4vomq] {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.changes-green[b-fscfr4vomq] {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.changes-yellow[b-fscfr4vomq] {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.changes-orange[b-fscfr4vomq] {
+    background-color: #ffe5d0;
+    color: #d63031;
+    border: 1px solid #ffccaa;
+}
+
+.changes-gray[b-fscfr4vomq] {
+    background-color: #e2e3e5;
+    color: #6c757d;
+    border: 1px solid #d3d4d6;
+}

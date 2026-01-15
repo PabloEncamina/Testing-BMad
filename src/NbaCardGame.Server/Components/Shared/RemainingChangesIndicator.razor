@@ -1,0 +1,26 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+
+<div class="remaining-changes-indicator @GetColorClass()">
+    <strong>@Localizer["ChangesRemaining"]:</strong> @RemainingChanges/@MaxChanges
+</div>
+
+@code {
+    [Parameter]
+    public int RemainingChanges { get; set; }
+
+    [Parameter]
+    public int MaxChanges { get; set; } = 3;
+
+    private string GetColorClass()
+    {
+        return RemainingChanges switch
+        {
+            3 => "changes-green",
+            2 => "changes-yellow",
+            1 => "changes-orange",
+            0 => "changes-gray",
+            _ => "changes-gray"
+        };
+    }
+}

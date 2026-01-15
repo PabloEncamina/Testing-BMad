@@ -1,0 +1,85 @@
+@using Microsoft.AspNetCore.SignalR.Client
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+
+@if (showStatus)
+{
+    <div class="reconnection-overlay @(connectionState == HubConnectionState.Connected ? "connected" : "")">
+        <div class="reconnection-message">
+            @if (connectionState == HubConnectionState.Reconnecting)
+            {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                <span>@Localizer["Reconnecting"]</span>
+            }
+            else if (connectionState == HubConnectionState.Disconnected && showDisconnected)
+            {
+                <span class="text-danger">@Localizer["ConnectionLost"]</span>
+            }
+            else if (justReconnected)
+            {
+                <span class="text-success">✓ @Localizer["Reconnected"]</span>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public HubConnection? HubConnection { get; set; }
+
+    private HubConnectionState connectionState = HubConnectionState.Disconnected;
+    private bool showStatus = false;
+    private bool showDisconnected = false;
+    private bool justReconnected = false;
+
+    protected override void OnInitialized()
+    {
+        if (HubConnection != null)
+        {
+            HubConnection.Reconnecting += OnReconnecting;
+            HubConnection.Reconnected += OnReconnected;
+            HubConnection.Closed += OnClosed;
+        }
+    }
+
+    private Task OnReconnecting(Exception? exception)
+    {
+        connectionState = HubConnectionState.Reconnecting;
+        showStatus = true;
+        showDisconnected = false;
+        InvokeAsync(StateHasChanged);
+        return Task.CompletedTask;
+    }
+
+    private async Task OnReconnected(string? connectionId)
+    {
+        connectionState = HubConnectionState.Connected;
+        justReconnected = true;
+        await InvokeAsync(StateHasChanged);
+        
+        // Show "Reconnected!" for 2 seconds then fade out
+        await Task.Delay(2000);
+        justReconnected = false;
+        showStatus = false;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private Task OnClosed(Exception? exception)
+    {
+        connectionState = HubConnectionState.Disconnected;
+        showDisconnected = true;
+        showStatus = true;
+        InvokeAsync(StateHasChanged);
+        return Task.CompletedTask;
+    }
+
+    public void Dispose()
+    {
+        if (HubConnection != null)
+        {
+            HubConnection.Reconnecting -= OnReconnecting;
+            HubConnection.Reconnected -= OnReconnected;
+            HubConnection.Closed -= OnClosed;
+        }
+    }
+}

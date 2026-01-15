@@ -1,0 +1,201 @@
+.spectator-container[b-zpry4rbvrh] {
+    padding: 20px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+}
+
+/* OBS mode - 16:9 aspect ratio with fixed layout */
+.spectator-container.obs-mode[b-zpry4rbvrh] {
+    padding: 20px;
+    width: 1920px;
+    height: 1080px;
+    aspect-ratio: 16 / 9;
+    background: rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.spectator-container.obs-mode .spectator-header[b-zpry4rbvrh] {
+    background: rgba(0, 0, 0, 0.7);
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+.spectator-container.obs-mode .spectator-header h2[b-zpry4rbvrh] {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.spectator-container.obs-mode .phase-indicator .badge[b-zpry4rbvrh] {
+    font-size: 1.2rem;
+    padding: 8px 16px;
+}
+
+.spectator-container.obs-mode .players-grid[b-zpry4rbvrh] {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    max-height: calc(1080px - 150px);
+    overflow: hidden;
+}
+
+.spectator-container.obs-mode .player-header h4[b-zpry4rbvrh] {
+    font-size: 1.5rem;
+}
+
+.spectator-container.obs-mode .card-info h5[b-zpry4rbvrh] {
+    font-size: 1.4rem;
+}
+
+.spectator-container.obs-mode .stat-value[b-zpry4rbvrh] {
+    font-size: 2.2rem;
+}
+
+.spectator-container.obs-mode .player-status[b-zpry4rbvrh] {
+    font-size: 1rem;
+}
+
+.spectator-header[b-zpry4rbvrh] {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.spectator-header h2[b-zpry4rbvrh] {
+    margin-bottom: 15px;
+    color: white;
+}
+
+.phase-indicator[b-zpry4rbvrh] {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.phase-indicator .badge[b-zpry4rbvrh] {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+}
+
+.players-grid[b-zpry4rbvrh] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.player-card-container[b-zpry4rbvrh] {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.player-card-container.current-player[b-zpry4rbvrh] {
+    border: 3px solid #ffc107;
+    box-shadow: 0 0 30px rgba(255, 193, 7, 0.6);
+    animation: pulse-b-zpry4rbvrh 2s infinite;
+}
+
+@keyframes pulse-b-zpry4rbvrh {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(255, 193, 7, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(255, 193, 7, 0.9);
+    }
+}
+
+.player-header[b-zpry4rbvrh] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.player-header h4[b-zpry4rbvrh] {
+    margin: 0;
+    color: #2d3748;
+    font-weight: 700;
+}
+
+.card-info[b-zpry4rbvrh] {
+    margin: 15px 0;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    color: white;
+}
+
+.card-info h5[b-zpry4rbvrh] {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.stat-highlight[b-zpry4rbvrh] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.stat-label[b-zpry4rbvrh] {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.stat-value[b-zpry4rbvrh] {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.player-status[b-zpry4rbvrh] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+    color: #2d3748;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .players-grid[b-zpry4rbvrh] {
+        grid-template-columns: 1fr;
+    }
+
+    .spectator-header h2[b-zpry4rbvrh] {
+        font-size: 1.5rem;
+    }
+
+    .phase-indicator[b-zpry4rbvrh] {
+        flex-direction: column;
+    }
+}
+
+/* Accessibility: Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .player-card-container.current-player[b-zpry4rbvrh] {
+        animation: none;
+    }
+
+    .player-card-container[b-zpry4rbvrh],
+    .stat-highlight[b-zpry4rbvrh] {
+        transition: none;
+    }
+}

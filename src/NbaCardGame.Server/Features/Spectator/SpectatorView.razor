@@ -1,0 +1,155 @@
+@page "/spectate/{roomCode}"
+@using Microsoft.AspNetCore.SignalR.Client
+@using Microsoft.Extensions.Localization
+@using NbaCardGame.Server.Features.Game
+@using NbaCardGame.Server.Features.Game.Models
+@using NbaCardGame.Server.Shared.Models
+@using Microsoft.AspNetCore.WebUtilities
+@inject IGameService GameService
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+@implements IAsyncDisposable
+
+<PageTitle>@Localizer["SpectatorView"] - @RoomCode</PageTitle>
+
+<div class="spectator-container @(isObsMode ? "obs-mode" : "")">
+    @if (gameState == null)
+    {
+        <div class="text-center">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">@Localizer["Loading"]...</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="spectator-header">
+            <h2>@Localizer["RoomCodeLabel"]: <strong>@gameState.RoomCode</strong></h2>
+            <div class="phase-indicator">
+                <span class="badge bg-primary">@GetPhaseName(gameState.CurrentPhase)</span>
+                <span class="badge bg-success">@Localizer["ActiveStat"]: @gameState.ActiveStat</span>
+            </div>
+        </div>
+
+        <div class="players-grid">
+            @foreach (var player in gameState.Players)
+            {
+                <div class="player-card-container @(player == gameState.CurrentPlayer ? "current-player" : "")">
+                    <div class="player-header">
+                        <h4>@player.Name</h4>
+                        @if (player == gameState.CurrentPlayer)
+                        {
+                            <span class="badge bg-warning">@Localizer["NowPlaying"]</span>
+                        }
+                    </div>
+
+                    @if (player.Cards.Count > 0)
+                    {
+                        var card = player.Cards[0];
+                        <div class="card-info">
+                            <h5>@card.Name</h5>
+                            <div class="stat-highlight">
+                                <span class="stat-label">@gameState.ActiveStat</span>
+                                <span class="stat-value">@GetStatValue(card, gameState.ActiveStat)</span>
+                            </div>
+                            <small class="text-muted">
+                                PPG: @card.PPG | RPG: @card.RPG | APG: @card.APG<br/>
+                                SPG: @card.SPG | 3PM: @card.ThreePM | FG%: @card.FGPercent
+                            </small>
+                        </div>
+                    }
+
+                    <div class="player-status">
+                        <span>@Localizer["ChangesRemaining"]: @player.RemainingChanges</span>
+                        @if (player.IsReady)
+                        {
+                            <span class="badge bg-success">@Localizer["StatusReady"]</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger mt-3">@errorMessage</div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string RoomCode { get; set; } = string.Empty;
+
+    private GameState? gameState;
+    private HubConnection? hubConnection;
+    private string errorMessage = string.Empty;
+    private bool isObsMode = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Detect OBS mode from query parameter
+        var uri = new Uri(NavigationManager.Uri);
+        var query = QueryHelpers.ParseQuery(uri.Query);
+        isObsMode = query.ContainsKey("obs") && query["obs"] == "true";
+
+        await LoadGameState();
+        await InitializeSignalR();
+    }
+
+    private async Task InitializeSignalR()
+    {
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl(NavigationManager.ToAbsoluteUri("/roomhub"))
+            .Build();
+
+        hubConnection.On<GameState>("GameStateUpdated", (updatedState) =>
+        {
+            gameState = updatedState;
+            InvokeAsync(StateHasChanged);
+        });
+
+        await hubConnection.StartAsync();
+        await hubConnection.InvokeAsync("JoinRoomGroup", RoomCode, PlayerRole.Spectator);
+    }
+
+    private async Task LoadGameState()
+    {
+        try
+        {
+            gameState = await GameService.GetGameStateAsync(RoomCode);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to load game: {ex.Message}";
+        }
+    }
+
+    private string GetPhaseName(GamePhase phase) => phase switch
+    {
+        GamePhase.CardChanges => Localizer["PhaseCardChanges"],
+        GamePhase.Steal => Localizer["PhaseSteal"],
+        GamePhase.FinalDraw => Localizer["PhaseFinalDraw"],
+        _ => phase.ToString()
+    };
+
+    private string GetStatValue(NbaCard card, string stat) => stat switch
+    {
+        "PPG" => card.PPG.ToString("F1"),
+        "RPG" => card.RPG.ToString("F1"),
+        "APG" => card.APG.ToString("F1"),
+        "SPG" => card.SPG.ToString("F1"),
+        "ThreePM" => card.ThreePM.ToString("F1"),
+        "FGPercent" => card.FGPercent.ToString("F1") + "%",
+        _ => "N/A"
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        if (hubConnection != null)
+        {
+            await hubConnection.InvokeAsync("LeaveRoomGroup", RoomCode);
+            await hubConnection.DisposeAsync();
+        }
+    }
+}

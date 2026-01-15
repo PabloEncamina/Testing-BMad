@@ -1,0 +1,45 @@
+.reconnection-overlay[b-6prcahyg1m] {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.reconnection-overlay.connected[b-6prcahyg1m] {
+    animation: fadeOut-b-6prcahyg1m 0.5s ease-in-out 2s forwards;
+}
+
+.reconnection-message[b-6prcahyg1m] {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+}
+
+.reconnection-message .text-danger[b-6prcahyg1m] {
+    color: #dc3545;
+}
+
+.reconnection-message .text-success[b-6prcahyg1m] {
+    color: #28a745;
+}
+
+@keyframes fadeOut-b-6prcahyg1m {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reconnection-overlay[b-6prcahyg1m] {
+        transition: none;
+        animation: none;
+    }
+}

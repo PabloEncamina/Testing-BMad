@@ -1,0 +1,49 @@
+@inject IJSRuntime JS
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+
+@if (showWarning)
+{
+    <div class="browser-warning">
+        <div class="browser-warning-content">
+            <h3>⚠️ @Localizer["UnsupportedBrowser"]</h3>
+            <p>@Localizer["UnsupportedBrowserMessage"]</p>
+            <ul class="supported-browsers">
+                <li>Google Chrome (@Localizer["LastTwoVersions"])</li>
+                <li>Microsoft Edge (@Localizer["LastTwoVersions"])</li>
+                <li>Opera (@Localizer["LastTwoVersions"])</li>
+                <li>Safari (iOS 14+)</li>
+            </ul>
+            <button class="btn btn-primary" @onclick="DismissWarning">
+                @Localizer["Continue"]
+            </button>
+        </div>
+    </div>
+}
+
+@code {
+    private bool showWarning = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                var isSupported = await JS.InvokeAsync<bool>("checkBrowserCompatibility");
+                showWarning = !isSupported;
+                StateHasChanged();
+            }
+            catch
+            {
+                // If JS interop fails, assume modern browser
+                showWarning = false;
+            }
+        }
+    }
+
+    private void DismissWarning()
+    {
+        showWarning = false;
+    }
+}

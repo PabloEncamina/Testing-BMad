@@ -1,0 +1,81 @@
+.action-notifications[b-75ml4kmdme] {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 350px;
+}
+
+.notification[b-75ml4kmdme] {
+    background: rgba(102, 126, 234, 0.95);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.3s ease;
+}
+
+.notification.fade-in[b-75ml4kmdme] {
+    animation: slideIn-b-75ml4kmdme 0.4s ease-out;
+}
+
+@keyframes slideIn-b-75ml4kmdme {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notification-icon[b-75ml4kmdme] {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.notification-text[b-75ml4kmdme] {
+    flex: 1;
+    line-height: 1.4;
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .action-notifications[b-75ml4kmdme] {
+        top: 60px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+    }
+
+    .notification[b-75ml4kmdme] {
+        padding: 12px 16px;
+        font-size: 0.875rem;
+    }
+
+    .notification-icon[b-75ml4kmdme] {
+        font-size: 1.25rem;
+    }
+}
+
+/* Accessibility: Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .notification.fade-in[b-75ml4kmdme] {
+        animation: none;
+    }
+
+    .notification[b-75ml4kmdme] {
+        transition: none;
+    }
+}

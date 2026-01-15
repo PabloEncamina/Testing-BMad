@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" msdata:Ordinal="5" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <!-- Home Page -->
+  <data name="AppTitle" xml:space="preserve">
+    <value>NBA Card Game</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Welcome to the NBA Card Game</value>
+  </data>
+  <data name="CreateRoomButton" xml:space="preserve">
+    <value>Create Room</value>
+  </data>
+  <data name="JoinRoomButton" xml:space="preserve">
+    <value>Join Room</value>
+  </data>
+  <data name="HowToPlayTitle" xml:space="preserve">
+    <value>How to Play</value>
+  </data>
+  <data name="HowToPlayStep1" xml:space="preserve">
+    <value>The creator selects a stat (PPG, RPG, APG, SPG, 3PM, FG%)</value>
+  </data>
+  <data name="HowToPlayStep2" xml:space="preserve">
+    <value>Each player receives a random NBA player card</value>
+  </data>
+  <data name="HowToPlayStep3" xml:space="preserve">
+    <value>Phase 1: Each player can change their card up to 3 times</value>
+  </data>
+  <data name="HowToPlayStep4" xml:space="preserve">
+    <value>Phase 2: Players can steal another player's card</value>
+  </data>
+  <data name="HowToPlayStep5" xml:space="preserve">
+    <value>Phase 3: The last player draws an additional card and adds stats</value>
+  </data>
+  <data name="HowToPlayStep6" xml:space="preserve">
+    <value>Winner: Highest stat value. Loser: Lowest stat value</value>
+  </data>
+  
+  <!-- Create Room -->
+  <data name="CreateRoomTitle" xml:space="preserve">
+    <value>Create Room</value>
+  </data>
+  <data name="YourName" xml:space="preserve">
+    <value>Your Name</value>
+  </data>
+  <data name="SelectStat" xml:space="preserve">
+    <value>Select Stat</value>
+  </data>
+  <data name="StatPPG" xml:space="preserve">
+    <value>Points Per Game (PPG)</value>
+  </data>
+  <data name="StatRPG" xml:space="preserve">
+    <value>Rebounds Per Game (RPG)</value>
+  </data>
+  <data name="StatAPG" xml:space="preserve">
+    <value>Assists Per Game (APG)</value>
+  </data>
+  <data name="StatSPG" xml:space="preserve">
+    <value>Steals Per Game (SPG)</value>
+  </data>
+  <data name="Stat3PM" xml:space="preserve">
+    <value>3-Pointers Made (3PM)</value>
+  </data>
+  <data name="StatFGP" xml:space="preserve">
+    <value>Field Goal % (FG%)</value>
+  </data>
+  <data name="CreateButton" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  
+  <!-- Join Room -->
+  <data name="JoinRoomTitle" xml:space="preserve">
+    <value>Join Room</value>
+  </data>
+  <data name="RoomCode" xml:space="preserve">
+    <value>Room Code</value>
+  </data>
+  <data name="JoinButton" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  
+  <!-- Lobby -->
+  <data name="LobbyTitle" xml:space="preserve">
+    <value>Lobby</value>
+  </data>
+  <data name="RoomCodeLabel" xml:space="preserve">
+    <value>Room Code:</value>
+  </data>
+  <data name="SelectedStatLabel" xml:space="preserve">
+    <value>Selected Stat:</value>
+  </data>
+  <data name="PlayersLabel" xml:space="preserve">
+    <value>Players:</value>
+  </data>
+  <data name="StartGameButton" xml:space="preserve">
+    <value>Start Game</value>
+  </data>
+  <data name="WaitingForPlayers" xml:space="preserve">
+    <value>Waiting for at least 2 players...</value>
+  </data>
+  
+  <!-- Game -->
+  <data name="GameTitle" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="CurrentPhase" xml:space="preserve">
+    <value>Current Phase:</value>
+  </data>
+  <data name="PhaseCardChanges" xml:space="preserve">
+    <value>Card Changes</value>
+  </data>
+  <data name="PhaseSteal" xml:space="preserve">
+    <value>Steal</value>
+  </data>
+  <data name="PhaseFinalDraw" xml:space="preserve">
+    <value>Final Draw</value>
+  </data>
+  <data name="CurrentPlayerTurn" xml:space="preserve">
+    <value>Current Turn:</value>
+  </data>
+  <data name="YourTurn" xml:space="preserve">
+    <value>Your Turn!</value>
+  </data>
+  <data name="YourCard" xml:space="preserve">
+    <value>Your Card:</value>
+  </data>
+  <data name="ChangesRemaining" xml:space="preserve">
+    <value>Changes Remaining:</value>
+  </data>
+  <data name="DrawNewCardButton" xml:space="preserve">
+    <value>Draw New Card</value>
+  </data>
+  <data name="NoChangesLeft" xml:space="preserve">
+    <value>No Changes Left</value>
+  </data>
+  <data name="KeepCardButton" xml:space="preserve">
+    <value>Keep Card</value>
+  </data>
+  <data name="AllPlayers" xml:space="preserve">
+    <value>All Players:</value>
+  </data>
+  <data name="StatusActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="StatusReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="StatusWaiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="SpectatorView" xml:space="preserve">
+    <value>Spectator View</value>
+  </data>
+  <data name="NowPlaying" xml:space="preserve">
+    <value>Now Playing</value>
+  </data>
+  <data name="ActiveStat" xml:space="preserve">
+    <value>Active Stat</value>
+  </data>
+  <data name="StealCard" xml:space="preserve">
+    <value>Steal Card</value>
+  </data>
+  <data name="StealConfirmTitle" xml:space="preserve">
+    <value>Confirm Steal</value>
+  </data>
+  <data name="StealConfirmMessage" xml:space="preserve">
+    <value>Steal card from {0}?</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="FinalDrawInfo" xml:space="preserve">
+    <value>The last player draws an additional card and adds the stats</value>
+  </data>
+  <data name="DrawFinalCard" xml:space="preserve">
+    <value>Draw Final Card</value>
+  </data>
+  <data name="FinalCardDrawn" xml:space="preserve">
+    <value>Final Card Drawn</value>
+  </data>
+  <data name="WaitingForFinalDraw" xml:space="preserve">
+    <value>Waiting for {0} to draw final card...</value>
+  </data>
+  <data name="GameCompleted" xml:space="preserve">
+    <value>Game Completed!</value>
+  </data>
+  <data name="Winner" xml:space="preserve">
+    <value>Winner</value>
+  </data>
+  <data name="Eliminated" xml:space="preserve">
+    <value>Eliminated</value>
+  </data>
+  <data name="PrepareReveal" xml:space="preserve">
+    <value>Prepare Reveal</value>
+  </data>
+  <data name="WaitingForReveal" xml:space="preserve">
+    <value>Waiting for reveal...</value>
+  </data>
+  <data name="Reveal" xml:space="preserve">
+    <value>Reveal!</value>
+  </data>
+  <data name="FinalResults" xml:space="preserve">
+    <value>Final Results</value>
+  </data>
+  <data name="SkipToResults" xml:space="preserve">
+    <value>Skip to Results</value>
+  </data>
+  <data name="FirstPlace" xml:space="preserve">
+    <value>1st Place</value>
+  </data>
+  <data name="Place" xml:space="preserve">
+    <value>Place</value>
+  </data>
+  <data name="FinalStat" xml:space="preserve">
+    <value>Final Stat</value>
+  </data>
+  <data name="WinnerFeedback" xml:space="preserve">
+    <value>Great decision! You read your opponents well!</value>
+  </data>
+  <data name="EliminatedFeedback" xml:space="preserve">
+    <value>The deck didn't favor you this round</value>
+  </data>
+  <data name="NeutralFeedback" xml:space="preserve">
+    <value>This round goes to {0}</value>
+  </data>
+  <data name="ReadyForNextRound" xml:space="preserve">
+    <value>Ready for the next round?</value>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>Play Again</value>
+  </data>
+  
+  <!-- Common -->
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Reconnecting" xml:space="preserve">
+    <value>Reconnecting...</value>
+  </data>
+  <data name="ConnectionLost" xml:space="preserve">
+    <value>Connection lost. Attempting to reconnect...</value>
+  </data>
+  <data name="Reconnected" xml:space="preserve">
+    <value>Reconnected</value>
+  </data>
+  <data name="GamePaused" xml:space="preserve">
+    <value>Game Paused</value>
+  </data>
+  <data name="PlayerDisconnected" xml:space="preserve">
+    <value>Player {0} has disconnected</value>
+  </data>
+  <data name="WaitingForReconnection" xml:space="preserve">
+    <value>Waiting for reconnection...</value>
+  </data>
+  <data name="DrawCardTooltip" xml:space="preserve">
+    <value>Change your current card for a new one from the deck</value>
+  </data>
+  <data name="KeepCardTooltip" xml:space="preserve">
+    <value>Keep your current card and end your turn</value>
+  </data>
+  <data name="StealCardTooltip" xml:space="preserve">
+    <value>Force card swap with the next player</value>
+  </data>
+  <data name="UnsupportedBrowser" xml:space="preserve">
+    <value>Unsupported Browser</value>
+  </data>
+  <data name="UnsupportedBrowserMessage" xml:space="preserve">
+    <value>Testing BMad requires a modern browser. Please use one of the following:</value>
+  </data>
+  <data name="LastTwoVersions" xml:space="preserve">
+    <value>last 2 versions</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continue Anyway</value>
+  </data>
+</root>

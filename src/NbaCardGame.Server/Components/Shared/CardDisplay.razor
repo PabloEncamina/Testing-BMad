@@ -1,0 +1,146 @@
+@using NbaCardGame.Server.Shared.Models
+
+<div class="card-display @(IsRevealed ? "revealed" : "blurred")" 
+     @onpointerdown="HandlePointerDown"
+     @onpointerup="HandlePointerUp"
+     @onpointercancel="HandlePointerCancel"
+     @onpointerleave="HandlePointerLeave">
+    
+    @if (!IsRevealed)
+    {
+        <div class="card-overlay">
+            <span class="overlay-text">Tap & Hold to View</span>
+        </div>
+    }
+    
+    <div class="card-content">
+        @if (Card != null)
+        {
+            <div class="card-header">
+                <h3 class="player-name">@Card.Name</h3>
+            </div>
+            
+            <div class="player-photo">
+                @if (!string.IsNullOrEmpty(Card.PhotoUrl))
+                {
+                    <img src="@Card.PhotoUrl" alt="@Card.Name" />
+                }
+                else
+                {
+                    <div class="photo-placeholder">
+                        <span>@GetInitials(Card.Name)</span>
+                    </div>
+                }
+            </div>
+            
+            <div class="stat-display">
+                <div class="stat-label">@GetStatLabel(ActiveStat)</div>
+                <div class="stat-value">@GetStatValue(Card, ActiveStat)</div>
+            </div>
+        }
+        else
+        {
+            <div class="no-card">No Card</div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public NbaCard? Card { get; set; }
+    
+    [Parameter]
+    public bool IsRevealed { get; set; }
+    
+    [Parameter]
+    public string ActiveStat { get; set; } = "PPG";
+    
+    [Parameter]
+    public EventCallback OnRevealStart { get; set; }
+    
+    [Parameter]
+    public EventCallback OnRevealEnd { get; set; }
+    
+    private System.Timers.Timer? _holdTimer;
+    private bool _isHolding = false;
+
+    private void HandlePointerDown(PointerEventArgs e)
+    {
+        _isHolding = true;
+        
+        // Start timer for 300ms hold
+        _holdTimer = new System.Timers.Timer(300);
+        _holdTimer.Elapsed += async (sender, args) =>
+        {
+            if (_isHolding)
+            {
+                await InvokeAsync(async () =>
+                {
+                    await OnRevealStart.InvokeAsync();
+                    
+                    // Haptic feedback for mobile (vibration API via JS interop would be needed)
+                    // For now, just trigger the reveal
+                });
+            }
+            _holdTimer?.Stop();
+        };
+        _holdTimer.AutoReset = false;
+        _holdTimer.Start();
+    }
+
+    private async Task HandlePointerUp(PointerEventArgs e)
+    {
+        _isHolding = false;
+        _holdTimer?.Stop();
+        await OnRevealEnd.InvokeAsync();
+    }
+
+    private async Task HandlePointerCancel(PointerEventArgs e)
+    {
+        _isHolding = false;
+        _holdTimer?.Stop();
+        await OnRevealEnd.InvokeAsync();
+    }
+
+    private async Task HandlePointerLeave(PointerEventArgs e)
+    {
+        _isHolding = false;
+        _holdTimer?.Stop();
+        await OnRevealEnd.InvokeAsync();
+    }
+
+    private string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length >= 2)
+            return $"{parts[0][0]}{parts[^1][0]}".ToUpper();
+        return name.Length > 0 ? name[0].ToString().ToUpper() : "?";
+    }
+
+    private string GetStatLabel(string stat) => stat switch
+    {
+        "PPG" => "Points Per Game",
+        "RPG" => "Rebounds Per Game",
+        "APG" => "Assists Per Game",
+        "SPG" => "Steals Per Game",
+        "ThreePM" => "Three-Pointers Made",
+        "FGPercent" => "Field Goal Percentage",
+        _ => stat
+    };
+
+    private string GetStatValue(NbaCard card, string stat) => stat switch
+    {
+        "PPG" => card.PPG.ToString("F1"),
+        "RPG" => card.RPG.ToString("F1"),
+        "APG" => card.APG.ToString("F1"),
+        "SPG" => card.SPG.ToString("F1"),
+        "ThreePM" => card.ThreePM.ToString("F1"),
+        "FGPercent" => card.FGPercent.ToString("F1") + "%",
+        _ => "0.0"
+    };
+
+    public void Dispose()
+    {
+        _holdTimer?.Dispose();
+    }
+}

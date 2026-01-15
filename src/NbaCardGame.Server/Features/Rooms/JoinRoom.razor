@@ -1,0 +1,85 @@
+@page "/join"
+@rendermode InteractiveServer
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+@using NbaCardGame.Server.Features.Rooms
+@using NbaCardGame.Server.Features.Rooms.Models
+@using Microsoft.Extensions.Localization
+@inject IRoomService RoomService
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+
+<PageTitle>@Localizer["JoinRoomTitle"] - @Localizer["AppTitle"]</PageTitle>
+
+<div class="container mt-5">
+    <h2>@Localizer["JoinRoomTitle"]</h2>
+    
+    <div class="card mt-4">
+        <div class="card-body">
+            <EditForm Model="@joinModel" OnValidSubmit="@HandleJoinRoom">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                
+                <div class="mb-3">
+                    <label for="playerName" class="form-label">@Localizer["YourName"]:</label>
+                    <InputText id="playerName" @bind-Value="joinModel.PlayerName" 
+                               class="form-control" placeholder="@yourNamePlaceholder" />
+                </div>
+                
+                <div class="mb-3">
+                    <label for="roomCode" class="form-label">@Localizer["RoomCode"]:</label>
+                    <InputText id="roomCode" @bind-Value="joinModel.RoomCode" 
+                               class="form-control" placeholder="DRAFT-XXXX" />
+                </div>
+                
+                <button type="submit" class="btn btn-primary" disabled="@isJoining">
+                    @if (isJoining)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                    }
+                    @Localizer["JoinButton"]
+                </button>
+            </EditForm>
+            
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger mt-3">@errorMessage</div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private JoinModel joinModel = new();
+    private bool isJoining = false;
+    private string errorMessage = string.Empty;
+    private string yourNamePlaceholder => Localizer["YourName"];
+
+    private async Task HandleJoinRoom()
+    {
+        isJoining = true;
+        errorMessage = string.Empty;
+
+        try
+        {
+            var room = await RoomService.AddPlayerAsync(joinModel.RoomCode.ToUpper(), joinModel.PlayerName);
+            NavigationManager.NavigateTo($"/lobby/{room.RoomCode}");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to join room: {ex.Message}";
+            isJoining = false;
+        }
+    }
+
+    private class JoinModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
+        public string PlayerName { get; set; } = string.Empty;
+        
+        [Required(ErrorMessage = "Room code is required")]
+        [RegularExpression(@"^DRAFT-[A-Z0-9]{4}$", ErrorMessage = "Room code must be in format DRAFT-XXXX")]
+        public string RoomCode { get; set; } = string.Empty;
+    }
+}

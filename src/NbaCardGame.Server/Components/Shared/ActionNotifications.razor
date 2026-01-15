@@ -1,0 +1,27 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+
+@if (Notifications.Any())
+{
+    <div class="action-notifications">
+        @foreach (var notification in Notifications.TakeLast(3))
+        {
+            <div class="notification @(notification.IsNew ? "fade-in" : "")">
+                <span class="notification-icon">🎴</span>
+                <span class="notification-text">@notification.Message</span>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter]
+    public List<ActionNotification> Notifications { get; set; } = new();
+
+    public class ActionNotification
+    {
+        public string Message { get; set; } = string.Empty;
+        public DateTime Timestamp { get; set; }
+        public bool IsNew { get; set; }
+    }
+}

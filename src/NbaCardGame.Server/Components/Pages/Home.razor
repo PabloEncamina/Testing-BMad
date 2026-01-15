@@ -1,0 +1,51 @@
+﻿@page "/"
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+
+<PageTitle>@Localizer["AppTitle"]</PageTitle>
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4">🏀 @Localizer["AppTitle"]</h1>
+        <p class="lead">@Localizer["WelcomeTitle"]</p>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">@Localizer["CreateRoomButton"]</h3>
+                    <p class="card-text">Start a new game and invite your friends</p>
+                    <a href="/create-room" class="btn btn-primary btn-lg">@Localizer["CreateRoomButton"]</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">@Localizer["JoinRoomButton"]</h3>
+                    <p class="card-text">Enter a room code to join an existing game</p>
+                    <a href="/join" class="btn btn-success btn-lg">@Localizer["JoinRoomButton"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5>@Localizer["HowToPlayTitle"]:</h5>
+                    <ol>
+                        <li>@Localizer["HowToPlayStep1"]</li>
+                        <li>@Localizer["HowToPlayStep2"]</li>
+                        <li>@Localizer["HowToPlayStep3"]</li>
+                        <li>@Localizer["HowToPlayStep4"]</li>
+                        <li>@Localizer["HowToPlayStep5"]</li>
+                        <li>@Localizer["HowToPlayStep6"]</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

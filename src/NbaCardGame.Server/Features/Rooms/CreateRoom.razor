@@ -1,0 +1,90 @@
+@page "/create-room"
+@rendermode InteractiveServer
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+@using NbaCardGame.Server.Features.Rooms
+@using NbaCardGame.Server.Features.Rooms.Models
+@using Microsoft.Extensions.Localization
+@inject IRoomService RoomService
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+
+<PageTitle>@Localizer["CreateRoomTitle"] - @Localizer["AppTitle"]</PageTitle>
+
+<div class="container mt-5">
+    <h2>@Localizer["CreateRoomTitle"]</h2>
+    
+    <div class="card mt-4">
+        <div class="card-body">
+            <EditForm Model="@createRoomModel" OnValidSubmit="@HandleCreateRoom">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                
+                <div class="mb-3">
+                    <label for="creatorName" class="form-label">@Localizer["YourName"]:</label>
+                   
+                    <InputText id="creatorName"  @bind-Value="createRoomModel.CreatorName" 
+                               class="form-control" placeholder="@yourNamePlaceholder" />
+                </div>
+                
+                <div class="mb-3">
+                    <label for="selectedStat" class="form-label">@Localizer["SelectStat"]:</label>
+                    <InputSelect id="selectedStat" @bind-Value="createRoomModel.SelectedStat" class="form-select">
+                        <option value="@StatCategory.PPG">@Localizer["StatPPG"]</option>
+                        <option value="@StatCategory.RPG">@Localizer["StatRPG"]</option>
+                        <option value="@StatCategory.APG">@Localizer["StatAPG"]</option>
+                        <option value="@StatCategory.SPG">@Localizer["StatSPG"]</option>
+                        <option value="@StatCategory.ThreePM">@Localizer["Stat3PM"]</option>
+                        <option value="@StatCategory.FGPercent">@Localizer["StatFGP"]</option>
+                    </InputSelect>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" disabled="@isCreating">
+                    @if (isCreating)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                    }
+                    @Localizer["CreateButton"]
+                </button>
+            </EditForm>
+            
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger mt-3">@errorMessage</div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private CreateRoomModel createRoomModel = new();
+    private bool isCreating = false;
+    private string errorMessage = string.Empty;
+    private string yourNamePlaceholder => Localizer["YourName"];
+
+    private async Task HandleCreateRoom()
+    {
+        isCreating = true;
+        errorMessage = string.Empty;
+
+        try
+        {
+            var room = await RoomService.CreateRoomAsync(createRoomModel.CreatorName, createRoomModel.SelectedStat);
+            NavigationManager.NavigateTo($"/lobby/{room.RoomCode}");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to create room: {ex.Message}";
+            isCreating = false;
+        }
+    }
+
+    private class CreateRoomModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
+        public string CreatorName { get; set; } = string.Empty;
+        
+        public StatCategory SelectedStat { get; set; } = StatCategory.PPG;
+    }
+}

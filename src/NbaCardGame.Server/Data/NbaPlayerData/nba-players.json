@@ -1,0 +1,532 @@
+[
+  {
+    "name": "LeBron James",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+    "ppg": 27.2,
+    "rpg": 7.5,
+    "apg": 7.3,
+    "spg": 1.5,
+    "threePM": 2.3,
+    "fgPercent": 50.4
+  },
+  {
+    "name": "Stephen Curry",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+    "ppg": 29.4,
+    "rpg": 6.1,
+    "apg": 6.3,
+    "spg": 1.6,
+    "threePM": 5.3,
+    "fgPercent": 48.2
+  },
+  {
+    "name": "Kevin Durant",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png",
+    "ppg": 29.1,
+    "rpg": 7.4,
+    "apg": 5.0,
+    "spg": 1.1,
+    "threePM": 2.0,
+    "fgPercent": 53.7
+  },
+  {
+    "name": "Giannis Antetokounmpo",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png",
+    "ppg": 31.1,
+    "rpg": 11.8,
+    "apg": 5.7,
+    "spg": 1.2,
+    "threePM": 0.8,
+    "fgPercent": 55.3
+  },
+  {
+    "name": "Luka Doncic",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629029.png",
+    "ppg": 32.4,
+    "rpg": 8.6,
+    "apg": 8.0,
+    "spg": 1.4,
+    "threePM": 3.2,
+    "fgPercent": 49.6
+  },
+  {
+    "name": "Nikola Jokic",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png",
+    "ppg": 24.5,
+    "rpg": 11.8,
+    "apg": 9.8,
+    "spg": 1.3,
+    "threePM": 1.0,
+    "fgPercent": 63.2
+  },
+  {
+    "name": "Joel Embiid",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203954.png",
+    "ppg": 33.1,
+    "rpg": 10.2,
+    "apg": 4.2,
+    "spg": 1.0,
+    "threePM": 1.4,
+    "fgPercent": 54.8
+  },
+  {
+    "name": "Jayson Tatum",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png",
+    "ppg": 30.1,
+    "rpg": 8.8,
+    "apg": 4.6,
+    "spg": 1.1,
+    "threePM": 3.4,
+    "fgPercent": 46.6
+  },
+  {
+    "name": "Damian Lillard",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203081.png",
+    "ppg": 32.2,
+    "rpg": 4.8,
+    "apg": 7.3,
+    "spg": 0.9,
+    "threePM": 4.2,
+    "fgPercent": 46.3
+  },
+  {
+    "name": "Kawhi Leonard",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202695.png",
+    "ppg": 23.8,
+    "rpg": 6.5,
+    "apg": 3.9,
+    "spg": 1.4,
+    "threePM": 1.8,
+    "fgPercent": 51.2
+  },
+  {
+    "name": "Anthony Davis",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203076.png",
+    "ppg": 25.9,
+    "rpg": 12.5,
+    "apg": 3.1,
+    "spg": 1.1,
+    "threePM": 1.1,
+    "fgPercent": 56.3
+  },
+  {
+    "name": "Ja Morant",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629630.png",
+    "ppg": 26.2,
+    "rpg": 5.9,
+    "apg": 8.1,
+    "spg": 1.1,
+    "threePM": 1.5,
+    "fgPercent": 46.6
+  },
+  {
+    "name": "Shai Gilgeous-Alexander",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png",
+    "ppg": 31.4,
+    "rpg": 5.5,
+    "apg": 5.5,
+    "spg": 2.0,
+    "threePM": 1.7,
+    "fgPercent": 53.5
+  },
+  {
+    "name": "Jimmy Butler",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202710.png",
+    "ppg": 22.9,
+    "rpg": 5.9,
+    "apg": 5.3,
+    "spg": 1.8,
+    "threePM": 0.5,
+    "fgPercent": 53.9
+  },
+  {
+    "name": "Devin Booker",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626164.png",
+    "ppg": 27.8,
+    "rpg": 4.5,
+    "apg": 6.2,
+    "spg": 0.8,
+    "threePM": 2.4,
+    "fgPercent": 46.9
+  },
+  {
+    "name": "Kyrie Irving",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png",
+    "ppg": 27.1,
+    "rpg": 5.1,
+    "apg": 5.5,
+    "spg": 1.1,
+    "threePM": 2.8,
+    "fgPercent": 49.4
+  },
+  {
+    "name": "Trae Young",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629027.png",
+    "ppg": 26.2,
+    "rpg": 2.8,
+    "apg": 10.2,
+    "spg": 1.1,
+    "threePM": 3.1,
+    "fgPercent": 42.9
+  },
+  {
+    "name": "Donovan Mitchell",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628378.png",
+    "ppg": 28.3,
+    "rpg": 4.3,
+    "apg": 4.4,
+    "spg": 1.5,
+    "threePM": 3.2,
+    "fgPercent": 48.4
+  },
+  {
+    "name": "Bradley Beal",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203078.png",
+    "ppg": 23.2,
+    "rpg": 4.9,
+    "apg": 5.4,
+    "spg": 0.9,
+    "threePM": 2.1,
+    "fgPercent": 48.5
+  },
+  {
+    "name": "Paul George",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202331.png",
+    "ppg": 23.8,
+    "rpg": 6.1,
+    "apg": 5.1,
+    "spg": 1.5,
+    "threePM": 2.4,
+    "fgPercent": 45.7
+  },
+  {
+    "name": "Zion Williamson",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629627.png",
+    "ppg": 26.0,
+    "rpg": 7.0,
+    "apg": 3.7,
+    "spg": 1.1,
+    "threePM": 0.2,
+    "fgPercent": 60.8
+  },
+  {
+    "name": "De'Aaron Fox",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628368.png",
+    "ppg": 25.0,
+    "rpg": 4.2,
+    "apg": 6.1,
+    "spg": 1.2,
+    "threePM": 1.8,
+    "fgPercent": 47.3
+  },
+  {
+    "name": "Jaylen Brown",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627759.png",
+    "ppg": 26.6,
+    "rpg": 6.9,
+    "apg": 3.5,
+    "spg": 1.1,
+    "threePM": 2.2,
+    "fgPercent": 49.1
+  },
+  {
+    "name": "Bam Adebayo",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628389.png",
+    "ppg": 19.3,
+    "rpg": 10.4,
+    "apg": 3.4,
+    "spg": 1.2,
+    "threePM": 0.0,
+    "fgPercent": 56.0
+  },
+  {
+    "name": "Domantas Sabonis",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627734.png",
+    "ppg": 19.1,
+    "rpg": 12.3,
+    "apg": 7.3,
+    "spg": 0.8,
+    "threePM": 0.5,
+    "fgPercent": 61.5
+  },
+  {
+    "name": "Karl-Anthony Towns",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626157.png",
+    "ppg": 24.6,
+    "rpg": 8.6,
+    "apg": 4.6,
+    "spg": 0.7,
+    "threePM": 2.2,
+    "fgPercent": 50.4
+  },
+  {
+    "name": "Rudy Gobert",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203497.png",
+    "ppg": 13.4,
+    "rpg": 11.6,
+    "apg": 1.2,
+    "spg": 0.7,
+    "threePM": 0.0,
+    "fgPercent": 66.1
+  },
+  {
+    "name": "Pascal Siakam",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627783.png",
+    "ppg": 24.2,
+    "rpg": 7.8,
+    "apg": 5.8,
+    "spg": 0.9,
+    "threePM": 1.5,
+    "fgPercent": 48.4
+  },
+  {
+    "name": "DeMar DeRozan",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201942.png",
+    "ppg": 27.9,
+    "rpg": 5.1,
+    "apg": 4.9,
+    "spg": 1.1,
+    "threePM": 0.4,
+    "fgPercent": 50.4
+  },
+  {
+    "name": "LaMelo Ball",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630163.png",
+    "ppg": 23.3,
+    "rpg": 6.4,
+    "apg": 8.4,
+    "spg": 1.3,
+    "threePM": 3.0,
+    "fgPercent": 42.9
+  },
+  {
+    "name": "Tyrese Haliburton",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630169.png",
+    "ppg": 20.7,
+    "rpg": 3.9,
+    "apg": 10.4,
+    "spg": 1.6,
+    "threePM": 2.8,
+    "fgPercent": 47.7
+  },
+  {
+    "name": "Zach LaVine",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203897.png",
+    "ppg": 24.8,
+    "rpg": 4.5,
+    "apg": 4.2,
+    "spg": 0.9,
+    "threePM": 3.0,
+    "fgPercent": 48.5
+  },
+  {
+    "name": "Julius Randle",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203944.png",
+    "ppg": 25.1,
+    "rpg": 10.0,
+    "apg": 4.1,
+    "spg": 0.7,
+    "threePM": 2.2,
+    "fgPercent": 45.9
+  },
+  {
+    "name": "Draymond Green",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203110.png",
+    "ppg": 8.5,
+    "rpg": 7.2,
+    "apg": 6.8,
+    "spg": 1.0,
+    "threePM": 0.8,
+    "fgPercent": 52.5
+  },
+  {
+    "name": "Klay Thompson",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202691.png",
+    "ppg": 21.9,
+    "rpg": 4.1,
+    "apg": 2.4,
+    "spg": 0.9,
+    "threePM": 3.5,
+    "fgPercent": 42.9
+  },
+  {
+    "name": "Jaren Jackson Jr.",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628991.png",
+    "ppg": 18.6,
+    "rpg": 6.6,
+    "apg": 1.0,
+    "spg": 1.0,
+    "threePM": 1.6,
+    "fgPercent": 44.9
+  },
+  {
+    "name": "Mikal Bridges",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628969.png",
+    "ppg": 17.2,
+    "rpg": 4.3,
+    "apg": 3.7,
+    "spg": 1.0,
+    "threePM": 1.9,
+    "fgPercent": 47.5
+  },
+  {
+    "name": "Tyler Herro",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629639.png",
+    "ppg": 20.1,
+    "rpg": 5.4,
+    "apg": 4.2,
+    "spg": 0.8,
+    "threePM": 2.4,
+    "fgPercent": 43.9
+  },
+  {
+    "name": "Franz Wagner",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630532.png",
+    "ppg": 18.6,
+    "rpg": 4.1,
+    "apg": 3.5,
+    "spg": 1.0,
+    "threePM": 1.4,
+    "fgPercent": 48.2
+  },
+  {
+    "name": "Alperen Sengun",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630578.png",
+    "ppg": 21.1,
+    "rpg": 9.3,
+    "apg": 5.0,
+    "spg": 1.2,
+    "threePM": 0.6,
+    "fgPercent": 53.7
+  },
+  {
+    "name": "Chet Holmgren",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
+    "ppg": 16.5,
+    "rpg": 7.9,
+    "apg": 2.4,
+    "spg": 0.7,
+    "threePM": 1.4,
+    "fgPercent": 53.0
+  },
+  {
+    "name": "Paolo Banchero",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631094.png",
+    "ppg": 20.0,
+    "rpg": 6.9,
+    "apg": 3.7,
+    "spg": 0.8,
+    "threePM": 1.0,
+    "fgPercent": 45.5
+  },
+  {
+    "name": "Victor Wembanyama",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641835.png",
+    "ppg": 21.4,
+    "rpg": 10.6,
+    "apg": 3.9,
+    "spg": 1.2,
+    "threePM": 1.4,
+    "fgPercent": 46.5
+  },
+  {
+    "name": "Scottie Barnes",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630567.png",
+    "ppg": 15.3,
+    "rpg": 7.5,
+    "apg": 4.8,
+    "spg": 1.1,
+    "threePM": 0.9,
+    "fgPercent": 48.5
+  },
+  {
+    "name": "Evan Mobley",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630596.png",
+    "ppg": 15.7,
+    "rpg": 9.4,
+    "apg": 3.2,
+    "spg": 0.9,
+    "threePM": 0.5,
+    "fgPercent": 58.0
+  },
+  {
+    "name": "Anthony Edwards",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630162.png",
+    "ppg": 24.6,
+    "rpg": 5.8,
+    "apg": 4.4,
+    "spg": 1.6,
+    "threePM": 2.6,
+    "fgPercent": 46.1
+  },
+  {
+    "name": "Jalen Green",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630224.png",
+    "ppg": 19.6,
+    "rpg": 4.1,
+    "apg": 3.3,
+    "spg": 0.8,
+    "threePM": 2.3,
+    "fgPercent": 42.6
+  },
+  {
+    "name": "Jalen Williams",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631114.png",
+    "ppg": 14.1,
+    "rpg": 4.5,
+    "apg": 3.3,
+    "spg": 1.0,
+    "threePM": 1.2,
+    "fgPercent": 51.2
+  },
+  {
+    "name": "Jabari Smith Jr.",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631095.png",
+    "ppg": 12.8,
+    "rpg": 7.2,
+    "apg": 1.3,
+    "spg": 0.8,
+    "threePM": 1.8,
+    "fgPercent": 42.0
+  },
+  {
+    "name": "Desmond Bane",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630217.png",
+    "ppg": 21.5,
+    "rpg": 5.0,
+    "apg": 4.4,
+    "spg": 1.2,
+    "threePM": 3.0,
+    "fgPercent": 46.8
+  },
+  {
+    "name": "Brandon Ingram",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627742.png",
+    "ppg": 24.7,
+    "rpg": 5.5,
+    "apg": 5.8,
+    "spg": 0.6,
+    "threePM": 1.8,
+    "fgPercent": 49.2
+  },
+  {
+    "name": "Lauri Markkanen",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628374.png",
+    "ppg": 25.6,
+    "rpg": 8.6,
+    "apg": 1.9,
+    "spg": 0.9,
+    "threePM": 3.4,
+    "fgPercent": 49.9
+  },
+  {
+    "name": "Kristaps Porzingis",
+    "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/204001.png",
+    "ppg": 20.1,
+    "rpg": 7.2,
+    "apg": 1.9,
+    "spg": 0.7,
+    "threePM": 2.0,
+    "fgPercent": 49.8
+  }
+]

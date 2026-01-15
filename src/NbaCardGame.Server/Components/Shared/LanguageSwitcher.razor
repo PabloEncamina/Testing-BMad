@@ -1,0 +1,54 @@
+@inject NavigationManager Navigation
+
+<div class="language-switcher">
+    <button @onclick="@(() => ChangeLanguage("en"))" class="flag-button" title="English">
+EN  
+    </button>
+    <button @onclick="@(() => ChangeLanguage("es"))" class="flag-button" title="Español">
+ES
+    </button>
+</div>
+
+@code {
+    private void ChangeLanguage(string culture)
+    {
+        var uri = new Uri(Navigation.Uri)
+            .GetComponents(UriComponents.PathAndQuery, UriFormat.Unescaped);
+        var cultureEscaped = Uri.EscapeDataString(culture);
+        var uriEscaped = Uri.EscapeDataString(uri);
+
+        Navigation.NavigateTo(
+            $"Culture/Set?culture={cultureEscaped}&redirectUri={uriEscaped}",
+            forceLoad: true);
+    }
+}
+
+<style>
+    .language-switcher {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        z-index: 1000;
+    }
+
+    .flag-button {
+        background: none;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 2rem;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        transition: all 0.2s ease;
+    }
+
+    .flag-button:hover {
+        transform: scale(1.1);
+        border-color: #007bff;
+    }
+
+    .flag-button:active {
+        transform: scale(0.95);
+    }
+</style>
