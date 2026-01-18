@@ -1,15 +1,22 @@
 @page "/game/{roomCode}"
+
+@inject IGameService GameService
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<Resources.SharedResources> Localizer
+@implements IAsyncDisposable
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
 @using Microsoft.AspNetCore.SignalR.Client
 @using Microsoft.Extensions.Localization
+@using System.Web
 @using NbaCardGame.Server.Features.Game
 @using NbaCardGame.Server.Features.Game.Models
 @using NbaCardGame.Server.Features.Rooms
 @using NbaCardGame.Server.Components.Shared
 @using NbaCardGame.Server.Shared.Models
-@inject IGameService GameService
-@inject NavigationManager NavigationManager
-@inject IStringLocalizer<Resources.SharedResources> Localizer
-@implements IAsyncDisposable
+@using Microsoft.AspNetCore.Components.Web
+
+@rendermode @(RenderMode.InteractiveServer)
+
 
 <PageTitle>@Localizer["GameTitle"] - @RoomCode</PageTitle>
 
@@ -459,7 +466,8 @@
             await InvokeAsync(StateHasChanged);
             
             await GameService.DrawCardAsync(RoomCode, gameState.CurrentPlayer.Name);
-            
+            // Reload game state to get updated card
+            await LoadGameState();
             // Animation completes after 400ms
             await Task.Delay(400);
             isCardAnimating = false;
@@ -480,7 +488,8 @@
         {
             errorMessage = string.Empty;
             await GameService.KeepCardAsync(RoomCode, gameState.CurrentPlayer.Name);
-            
+            // Reload game state to get updated state
+            await LoadGameState();
             // Show checkmark animation for 1 second
             showKeepCheckmark = true;
             await InvokeAsync(StateHasChanged);
@@ -488,6 +497,7 @@
             await Task.Delay(1000);
             showKeepCheckmark = false;
             await InvokeAsync(StateHasChanged);
+  
         }
         catch (Exception ex)
         {
@@ -518,6 +528,10 @@
         {
             errorMessage = string.Empty;
             await GameService.StealCardAsync(RoomCode, gameState.CurrentPlayer.Name);
+            // Reload game state
+            await LoadGameState();
+            await InvokeAsync(StateHasChanged);
+
         }
         catch (Exception ex)
         {
@@ -663,6 +677,9 @@
         {
             errorMessage = string.Empty;
             await GameService.FinalDrawCardAsync(RoomCode, gameState.CurrentPlayer.Name);
+            // Reload game state
+            await LoadGameState();
+            await InvokeAsync(StateHasChanged);
         }
         catch (Exception ex)
         {

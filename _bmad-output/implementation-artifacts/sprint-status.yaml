@@ -1,0 +1,131 @@
+# generated: 2026-01-15
+# project: Testing BMad
+# project_key: testing-bmad
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-01-15
+project: Testing BMad
+project_key: testing-bmad
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # Epic 1: Project Foundation & NBA Data Setup
+  epic-1: done
+  1-1-initialize-blazor-server-solution-with-vsa-structure: done
+  1-2-configure-azure-data-tables-client-and-connection: done
+  1-3-setup-testing-infrastructure-bunit-xunit-moq: done
+  1-4-load-and-seed-nba-player-data: done
+  1-5-configure-application-insights-logging: done
+  epic-1-retrospective: optional
+  
+  # Epic 2: Room Creation & Joining
+  epic-2: done
+  2-1-create-room-entity-and-service: done
+  2-2-generate-unique-nba-xxxx-room-codes: done
+  2-3-create-room-page-with-stat-selection: done
+  2-4-join-room-by-code-no-registration: done
+  2-5-room-lobby-with-player-list-and-status: done
+  epic-2-retrospective: optional
+  
+  # Epic 3: Core Game State & Phase Management
+  epic-3: done
+  3-1-create-game-state-model-and-signalr-hub: done
+  3-2-implement-stateless-state-machine-for-phase-transitions: done
+  3-3-auto-assign-turn-order-and-initialize-game: done
+  3-4-display-turn-order-phase-and-active-stat-for-all-players: done
+  3-5-persist-game-state-to-azure-tables: done
+  3-6-real-time-game-state-synchronization-via-signalr: done
+  epic-3-retrospective: optional
+  
+  # Epic 4: Card Deck & Player Actions
+  epic-4: done
+  4-1-create-card-deck-service-with-shuffle-and-draw-logic: done
+  4-2-display-player-card-with-privacy-ui-tap-hold-reveal: done
+  4-3-change-card-action-phase-1: done
+  4-4-keep-card-action-phase-1: done
+  4-5-track-and-display-remaining-card-changes: done
+  4-6-card-reveal-animations-and-visual-feedback: done
+  epic-4-retrospective: optional
+  
+  # Epic 5: Spectator View & Omniscient UI
+  epic-5: done
+  5-1-url-based-authorization-player-vs-spectator-routes: done
+  5-2-spectator-view-with-all-cards-visible: done
+  5-3-obs-optimized-layout-16-9-aspect-ratio: done
+  5-4-real-time-spectator-updates-via-signalr-groups: done
+  epic-5-retrospective: optional
+  
+  # Epic 6: Steal Phase & Final Draw
+  epic-6: done
+  6-1-implement-steal-action-with-confirmation-dialog: done
+  6-2-final-draw-action-last-player-draws-additional-card: done
+  6-3-stat-addition-logic-for-final-draw: done
+  epic-6-retrospective: optional
+  
+  # Epic 7: Controlled Reveal & Winner Announcement
+  epic-7: done
+  7-1-creator-controlled-prepare-reveal-button: done
+  7-2-progressive-card-reveal-animation-last-to-first-place: done
+  7-3-winner-celebration-and-attribution-balanced-feedback: done
+  epic-7-retrospective: optional
+  
+  # Epic 8: Play Again & Room Lifecycle
+  epic-8: done
+  8-1-play-again-button-with-quick-setup: done
+  8-2-room-cleanup-service-ihostedservice-background-worker: done
+  epic-8-retrospective: optional
+  
+  # Epic 9: Reconnection & Resilience
+  epic-9: done
+  9-1-automatic-reconnection-logic-signalr-circuit-handler: done
+  9-2-game-pause-on-player-disconnect-30-second-grace-period: done
+  9-3-state-restoration-from-azure-tables-on-reconnect: done
+  epic-9-retrospective: optional
+  
+  # Epic 10: Responsive Design & Cross-Device UX
+  epic-10: done
+  10-1-mobile-first-responsive-layout-320px-minimum-width: done
+  10-2-touch-interactions-for-mobile-one-hand-optimization: done
+  10-3-desktop-mouse-keyboard-interactions: done
+  10-4-cross-browser-compatibility-testing: done
+  epic-10-retrospective: optional
+  
+  # Epic 11: Bug Fixes & UI Improvements
+  epic-11: done
+  11-1-creator-only-game-start-control: done
+  11-2-copy-room-code-to-clipboard: done
+  11-3-nba-drafteados-color-theme: done
+  11-4-fix-lobby-real-time-refresh: done
+  11-5-remove-blazor-placeholder-components: done
+  epic-11-retrospective: optional

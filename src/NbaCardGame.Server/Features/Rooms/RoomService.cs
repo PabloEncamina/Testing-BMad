@@ -10,7 +10,7 @@ public interface IRoomService
     Task<Room> CreateRoomAsync(string creatorName, StatCategory selectedStat);
     Task<Room?> GetRoomAsync(string roomCode);
     Task<Room> AddPlayerAsync(string roomCode, string playerName);
-    Task<Room> UpdateRoomStatusAsync(string roomCode, RoomStatus newStatus);
+    Task<Room> UpdateRoomStatusAsync(string roomCode, RoomStatus newStatus, string? requestingPlayerName = null);
     Task<Room> UpdateRoomAsync(Room room);
 }
 
@@ -107,12 +107,21 @@ public class RoomService : IRoomService
         return room;
     }
 
-    public async Task<Room> UpdateRoomStatusAsync(string roomCode, RoomStatus newStatus)
+    public async Task<Room> UpdateRoomStatusAsync(string roomCode, RoomStatus newStatus, string? requestingPlayerName = null)
     {
         var room = await GetRoomAsync(roomCode);
         if (room == null)
         {
             throw new InvalidOperationException($"Room {roomCode} not found");
+        }
+
+        // Authorization: Only creator can change status to InProgress (start game)
+        if (newStatus == RoomStatus.InProgress && requestingPlayerName != null)
+        {
+            if (!room.CreatorName.Equals(requestingPlayerName, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new UnauthorizedAccessException($"Only the room creator ({room.CreatorName}) can start the game");
+            }
         }
 
         room.Status = newStatus;

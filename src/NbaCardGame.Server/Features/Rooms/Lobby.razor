@@ -1,14 +1,24 @@
 @page "/lobby/{roomCode}"
+
+@using System.Linq
+@using System.Text.Json
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
 @using Microsoft.AspNetCore.SignalR.Client
 @using Microsoft.Extensions.Localization
+@using Microsoft.JSInterop
 @using NbaCardGame.Server.Features.Game
 @using NbaCardGame.Server.Features.Rooms
 @using NbaCardGame.Server.Features.Rooms.Models
+@using Microsoft.AspNetCore.Components.Web
 @using NbaCardGame.Server.Shared.Models
+@rendermode @(RenderMode.InteractiveServer)
+
 @inject IRoomService RoomService
 @inject IGameService GameService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<Resources.SharedResources> Localizer
+@inject IJSRuntime JSRuntime
 @implements IAsyncDisposable
 
 <PageTitle>@Localizer["LobbyTitle"] - @RoomCode</PageTitle>
@@ -25,9 +35,18 @@
     else
     {
         <div class="card">
-            <div class="card-header bg-primary text-white">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                 <h3 class="mb-0">@Localizer["RoomCodeLabel"] <strong>@room.RoomCode</strong></h3>
+                <button class="btn btn-sm btn-outline-light" @onclick="CopyRoomCode" title="@Localizer["CopyRoomCode"]">
+                    📋 @Localizer["Copy"]
+                </button>
             </div>
+            @if (showCopyMessage)
+            {
+                <div class="alert @(copySuccess ? "alert-success" : "alert-danger") mb-0" role="alert">
+                    @copyMessage
+                </div>
+            }
             <div class="card-body">
                 <h5 class="mb-3">@Localizer["SelectedStatLabel"] <span class="badge bg-success">@GetStatDisplayName(room.SelectedStat)</span></h5>
                 
@@ -51,13 +70,37 @@
                 
                 @if (isCreator)
                 {
-                    <button class="btn btn-success" disabled="@(!room.CanStart || room.Status != RoomStatus.Waiting)" 
+                    <button class="btn btn-success"
+                            disabled="@(!room.CanStart || isStartingGame)"
                             @onclick="StartGame">
-                        @Localizer["StartGameButton"]
+                        @if (isStartingGame)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            <span>Starting...</span>
+                        }
+                        else
+                        {
+                            @Localizer["StartGameButton"]
+                        }
                     </button>
+                    
+                    @* Debug info *@
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            Debug: isCreator=@isCreator | 
+                            CanStart=@room.CanStart | 
+                            Status=@room.Status | 
+                            PlayerName=@CurrentPlayerName
+                        </small>
+                    </div>
+                    
                     @if (!room.CanStart)
                     {
                         <p class="text-muted mt-2">@Localizer["WaitingForPlayers"]</p>
+                    }
+                    @if (room.Status != RoomStatus.Waiting)
+                    {
+                        <p class="text-warning mt-2">Game already in progress or completed</p>
                     }
                 }
                 else
@@ -69,6 +112,15 @@
                 {
                     <div class="alert alert-danger mt-3">@errorMessage</div>
                 }
+                
+                @if (!string.IsNullOrEmpty(debugMessage))
+                {
+                    <div class="alert alert-info mt-3">
+                        <strong>Debug:</strong> @debugMessage
+                        <br />
+                        <small>Time: @DateTime.Now.ToString("HH:mm:ss.fff")</small>
+                    </div>
+                }
             </div>
         </div>
     }
@@ -78,71 +130,146 @@
     [Parameter]
     public string RoomCode { get; set; } = string.Empty;
 
+    [SupplyParameterFromQuery(Name = "player")]
+    public string? CurrentPlayerName { get; set; }
+
     private Room? room;
     private bool isCreator = false;
     private string errorMessage = string.Empty;
+    private string debugMessage = string.Empty;
     private HubConnection? hubConnection;
+    private string copyMessage = string.Empty;
+    private bool showCopyMessage = false;
+    private bool copySuccess = false;
+    private bool isStartingGame = false;
 
     protected override async Task OnInitializedAsync()
     {
+        debugMessage = "Component initializing...";
         await LoadRoom();
         await InitializeSignalR();
+        debugMessage = "Component initialized successfully";
     }
 
     private async Task InitializeSignalR()
     {
-        hubConnection = new HubConnectionBuilder()
-            .WithUrl(NavigationManager.ToAbsoluteUri("/roomhub"))
-            .Build();
-
-        hubConnection.On<Room>("RoomUpdated", (updatedRoom) =>
+        try
         {
-            room = updatedRoom;
-            InvokeAsync(StateHasChanged);
-        });
+            debugMessage = "Connecting to SignalR...";
+            hubConnection = new HubConnectionBuilder()
+                .WithUrl(NavigationManager.ToAbsoluteUri("/roomhub"))
+                .WithAutomaticReconnect()
+                .Build();
 
-        hubConnection.On<string>("GameStarted", (roomCode) =>
+            hubConnection.On<Room>("RoomUpdated", (updatedRoom) =>
+            {
+                room = updatedRoom;
+                CheckIfCreator();
+                InvokeAsync(StateHasChanged);
+            });
+
+            hubConnection.On<string>("GameStarted", (roomCode) =>
+            {
+                debugMessage = $"SignalR received GameStarted event for {roomCode}";
+                NavigationManager.NavigateTo($"/game/{roomCode}?player={CurrentPlayerName}");
+            });
+
+            await hubConnection.StartAsync();
+            await hubConnection.InvokeAsync("JoinRoomGroup", RoomCode, PlayerRole.Player);
+            debugMessage = "SignalR connected successfully";
+        }
+        catch (Exception ex)
         {
-            NavigationManager.NavigateTo($"/game/{roomCode}");
-        });
-
-        await hubConnection.StartAsync();
-        await hubConnection.InvokeAsync("JoinRoomGroup", RoomCode, PlayerRole.Player);
+            errorMessage = $"Failed to connect to SignalR: {ex.Message}";
+            debugMessage = $"SignalR error: {ex.GetType().Name}";
+        }
     }
 
     private async Task LoadRoom()
     {
         try
         {
+            debugMessage = $"Loading room {RoomCode}...";
             room = await RoomService.GetRoomAsync(RoomCode);
-            if (room != null)
-            {
-                // For now, assume first player is creator (TODO: track in session/cookie)
-                isCreator = room.PlayerNames.Count > 0;
-            }
+            CheckIfCreator();
+            debugMessage = $"Room loaded. Players: {room.PlayerNames.Count}";
         }
         catch (Exception ex)
         {
             errorMessage = $"Failed to load room: {ex.Message}";
+            debugMessage = $"Load room error: {ex.GetType().Name}";
+        }
+    }
+
+    private void CheckIfCreator()
+    {
+        if (room != null && !string.IsNullOrEmpty(CurrentPlayerName))
+        {
+            isCreator = room.CreatorName.Equals(CurrentPlayerName, StringComparison.OrdinalIgnoreCase);
+            debugMessage = $"Checking creator: {CurrentPlayerName} == {room.CreatorName} ? {isCreator}";
+        }
+        else if (room != null)
+        {
+            // Fallback: assume first player in list is creator
+            isCreator = room.PlayerNames.FirstOrDefault()?.Equals(room.CreatorName, StringComparison.OrdinalIgnoreCase) ?? false;
+            debugMessage = $"Fallback creator check: {isCreator}";
         }
     }
 
     private async Task StartGame()
     {
+        if (isStartingGame) return;
+
         try
         {
-            if (room == null) return;
-            
-            await RoomService.UpdateRoomStatusAsync(RoomCode, RoomStatus.InProgress);
-            await GameService.InitializeGameAsync(RoomCode, room);
-            NavigationManager.NavigateTo($"/game/{RoomCode}");
+            isStartingGame = true;
+            errorMessage = string.Empty;
+            await InvokeAsync(StateHasChanged);
+
+            if (room == null)
+            {
+                errorMessage = "Room not found";
+                return;
+            }
+
+            if (string.IsNullOrEmpty(CurrentPlayerName))
+            {
+                errorMessage = "Player name is required. Please rejoin the room.";
+                return;
+            }
+
+            // Update room status
+            await RoomService.UpdateRoomStatusAsync(RoomCode, RoomStatus.InProgress, CurrentPlayerName);
+
+            // Initialize game
+            await GameService.InitializeGameAsync(RoomCode, room, CurrentPlayerName);
+
+            // Notify via SignalR
+            if (hubConnection?.State == HubConnectionState.Connected)
+            {
+                await hubConnection.InvokeAsync("NotifyGameStarted", RoomCode);
+            }
+
+            // Small delay to ensure SignalR message is sent
+            await Task.Delay(500);
+
+            // Navigate to game
+            NavigationManager.NavigateTo($"/game/{RoomCode}?player={CurrentPlayerName}", forceLoad: true);
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            errorMessage = $"Unauthorized: {ex.Message}";
         }
         catch (Exception ex)
         {
             errorMessage = $"Failed to start game: {ex.Message}";
         }
+        finally
+        {
+            isStartingGame = false;
+            await InvokeAsync(StateHasChanged);
+        }
     }
-
     private string GetStatDisplayName(StatCategory stat) => stat switch
     {
         StatCategory.PPG => Localizer["StatPPG"],
@@ -154,12 +281,54 @@
         _ => stat.ToString()
     };
 
+    private async Task CopyRoomCode()
+    {
+        if (room == null) return;
+
+        try
+        {
+            var result = await JSRuntime.InvokeAsync<JsonElement>("copyToClipboard", room.RoomCode);
+            
+            if (result.TryGetProperty("success", out var successProp) && successProp.GetBoolean())
+            {
+                copyMessage = Localizer["RoomCodeCopied"];
+                copySuccess = true;
+                showCopyMessage = true;
+                StateHasChanged();
+                
+                // Auto-dismiss after 2 seconds
+                await Task.Delay(2000);
+                showCopyMessage = false;
+                StateHasChanged();
+            }
+            else
+            {
+                copyMessage = Localizer["CopyFailed"];
+                copySuccess = false;
+                showCopyMessage = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            copyMessage = Localizer["CopyFailed"];
+            copySuccess = false;
+            showCopyMessage = true;
+        }
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (hubConnection != null)
         {
-            await hubConnection.InvokeAsync("LeaveRoomGroup", RoomCode);
-            await hubConnection.DisposeAsync();
+            try
+            {
+                await hubConnection.InvokeAsync("LeaveRoomGroup", RoomCode);
+                await hubConnection.DisposeAsync();
+            }
+            catch
+            {
+                // Ignore disposal errors
+            }
         }
     }
 }

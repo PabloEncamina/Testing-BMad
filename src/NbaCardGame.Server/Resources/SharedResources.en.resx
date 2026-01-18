@@ -156,6 +156,18 @@
   <data name="WaitingForPlayers" xml:space="preserve">
     <value>Waiting for at least 2 players...</value>
   </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="RoomCodeCopied" xml:space="preserve">
+    <value>Room code copied!</value>
+  </data>
+  <data name="CopyFailed" xml:space="preserve">
+    <value>Copy failed - please copy manually</value>
+  </data>
+  <data name="CopyRoomCode" xml:space="preserve">
+    <value>Copy room code</value>
+  </data>
   
   <!-- Game -->
   <data name="GameTitle" xml:space="preserve">

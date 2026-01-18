@@ -1,13 +1,15 @@
 @page "/create-room"
-@rendermode InteractiveServer
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
 @using NbaCardGame.Server.Features.Rooms
 @using NbaCardGame.Server.Features.Rooms.Models
 @using Microsoft.Extensions.Localization
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
 @inject IRoomService RoomService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<Resources.SharedResources> Localizer
+@rendermode InteractiveServer
 
 <PageTitle>@Localizer["CreateRoomTitle"] - @Localizer["AppTitle"]</PageTitle>
 
@@ -22,8 +24,7 @@
                 
                 <div class="mb-3">
                     <label for="creatorName" class="form-label">@Localizer["YourName"]:</label>
-                   
-                    <InputText id="creatorName"  @bind-Value="createRoomModel.CreatorName" 
+                    <InputText id="creatorName" @bind-Value="createRoomModel.CreatorName" 
                                class="form-control" placeholder="@yourNamePlaceholder" />
                 </div>
                 
@@ -70,7 +71,7 @@
         try
         {
             var room = await RoomService.CreateRoomAsync(createRoomModel.CreatorName, createRoomModel.SelectedStat);
-            NavigationManager.NavigateTo($"/lobby/{room.RoomCode}");
+            NavigationManager.NavigateTo($"/lobby/{room.RoomCode}?player={Uri.EscapeDataString(createRoomModel.CreatorName)}");
         }
         catch (Exception ex)
         {

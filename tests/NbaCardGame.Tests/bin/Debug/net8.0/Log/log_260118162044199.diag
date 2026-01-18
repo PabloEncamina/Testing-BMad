@@ -1,0 +1,15 @@
+2026-01-18T16:20:44.2039363+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 1.7.3+5abdae1f2e07071c4e81b27ac262f241708ec3cf
+2026-01-18T16:20:44.2181253+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-01-18T16:20:44.2190789+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-01-18T16:20:44.2190818+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 16:20:44.181
+2026-01-18T16:20:44.2204509+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 41000
+2026-01-18T16:20:44.2205591+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 8.0.23
+2026-01-18T16:20:44.2205675+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.23\System.Private.CoreLib.dll
+2026-01-18T16:20:44.2205756+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-01-18T16:20:44.2206128+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: E:\Testing BMad\tests\NbaCardGame.Tests\bin\Debug\net8.0\NbaCardGame.Tests.dll
+2026-01-18T16:20:44.2206858+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory E:\Testing BMad\tests\NbaCardGame.Tests\bin\Debug\net8.0\Log --client-port 2644'
+2026-01-18T16:20:44.2216743+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-01-18T16:20:44.3113429+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-01-18T16:20:44.3201783+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable: 
+2026-01-18T16:20:44.6527637+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: '30ea7c6e-dd24-4152-a360-1387158cd41d' Version: '3.0.0' DisplayName: 'xUnit.net v3 Microsoft.Testing.Platform test framework' Description: 'xUnit.net v3 Microsoft.Testing.Platform test framework'
+2026-01-18T16:20:44.6553316+00:00 xUnit.net INFORMATION xUnit.net v3 In-Process Runner v3.0.0+d0213fc4e5 (64-bit .NET 8.0.23)

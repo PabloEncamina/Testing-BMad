@@ -1,0 +1,109 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Testing BMad\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|e:\\testing bmad\\src\\nbacardgame.server\\features\\rooms\\lobby.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|solutionrelative:src\\nbacardgame.server\\features\\rooms\\lobby.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|e:\\testing bmad\\src\\nbacardgame.server\\features\\game\\game.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|solutionrelative:src\\nbacardgame.server\\features\\game\\game.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|e:\\testing bmad\\src\\nbacardgame.server\\features\\rooms\\joinroom.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|solutionrelative:src\\nbacardgame.server\\features\\rooms\\joinroom.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|e:\\testing bmad\\src\\nbacardgame.server\\features\\rooms\\createroom.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|solutionrelative:src\\nbacardgame.server\\features\\rooms\\createroom.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|e:\\testing bmad\\src\\nbacardgame.server\\features\\game\\gameservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E23A3B7A-7F56-4BC0-91FB-8416B5E26E58}|src\\NbaCardGame.Server\\NbaCardGame.Server.csproj|solutionrelative:src\\nbacardgame.server\\features\\game\\gameservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CreateRoom.razor",
+              "DocumentMoniker": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Rooms\\CreateRoom.razor",
+              "RelativeDocumentMoniker": "src\\NbaCardGame.Server\\Features\\Rooms\\CreateRoom.razor",
+              "ToolTip": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Rooms\\CreateRoom.razor",
+              "RelativeToolTip": "src\\NbaCardGame.Server\\Features\\Rooms\\CreateRoom.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T16:48:19.56Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "JoinRoom.razor",
+              "DocumentMoniker": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Rooms\\JoinRoom.razor",
+              "RelativeDocumentMoniker": "src\\NbaCardGame.Server\\Features\\Rooms\\JoinRoom.razor",
+              "ToolTip": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Rooms\\JoinRoom.razor",
+              "RelativeToolTip": "src\\NbaCardGame.Server\\Features\\Rooms\\JoinRoom.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T16:48:15.572Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Lobby.razor",
+              "DocumentMoniker": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Rooms\\Lobby.razor",
+              "RelativeDocumentMoniker": "src\\NbaCardGame.Server\\Features\\Rooms\\Lobby.razor",
+              "ToolTip": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Rooms\\Lobby.razor",
+              "RelativeToolTip": "src\\NbaCardGame.Server\\Features\\Rooms\\Lobby.razor",
+              "ViewState": "AgIAALwAAAAAAAAAAAAswMgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T16:10:04.959Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Game.razor",
+              "DocumentMoniker": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Game\\Game.razor",
+              "RelativeDocumentMoniker": "src\\NbaCardGame.Server\\Features\\Game\\Game.razor",
+              "ToolTip": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Game\\Game.razor",
+              "RelativeToolTip": "src\\NbaCardGame.Server\\Features\\Game\\Game.razor",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T16:09:46.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "GameService.cs",
+              "DocumentMoniker": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Game\\GameService.cs",
+              "RelativeDocumentMoniker": "src\\NbaCardGame.Server\\Features\\Game\\GameService.cs",
+              "ToolTip": "E:\\Testing BMad\\src\\NbaCardGame.Server\\Features\\Game\\GameService.cs",
+              "RelativeToolTip": "src\\NbaCardGame.Server\\Features\\Game\\GameService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T16:09:44.692Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

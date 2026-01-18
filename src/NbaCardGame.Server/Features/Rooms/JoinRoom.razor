@@ -1,13 +1,15 @@
 @page "/join"
-@rendermode InteractiveServer
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
 @using NbaCardGame.Server.Features.Rooms
 @using NbaCardGame.Server.Features.Rooms.Models
 @using Microsoft.Extensions.Localization
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
 @inject IRoomService RoomService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<Resources.SharedResources> Localizer
+@rendermode InteractiveServer
 
 <PageTitle>@Localizer["JoinRoomTitle"] - @Localizer["AppTitle"]</PageTitle>
 
@@ -29,7 +31,7 @@
                 <div class="mb-3">
                     <label for="roomCode" class="form-label">@Localizer["RoomCode"]:</label>
                     <InputText id="roomCode" @bind-Value="joinModel.RoomCode" 
-                               class="form-control" placeholder="DRAFT-XXXX" />
+                               class="form-control" placeholder="NBA-XXXX" />
                 </div>
                 
                 <button type="submit" class="btn btn-primary" disabled="@isJoining">
@@ -55,6 +57,17 @@
     private string errorMessage = string.Empty;
     private string yourNamePlaceholder => Localizer["YourName"];
 
+    private class JoinModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
+        public string PlayerName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Room code is required")]
+        [RegularExpression(@"^[A-Z]{3,5}-[A-Z0-9]{4}$", ErrorMessage = "Invalid room code format")]
+        public string RoomCode { get; set; } = string.Empty;
+    }
+
     private async Task HandleJoinRoom()
     {
         isJoining = true;
@@ -63,23 +76,12 @@
         try
         {
             var room = await RoomService.AddPlayerAsync(joinModel.RoomCode.ToUpper(), joinModel.PlayerName);
-            NavigationManager.NavigateTo($"/lobby/{room.RoomCode}");
+            NavigationManager.NavigateTo($"/lobby/{room.RoomCode}?player={Uri.EscapeDataString(joinModel.PlayerName)}");
         }
         catch (Exception ex)
         {
             errorMessage = $"Failed to join room: {ex.Message}";
             isJoining = false;
         }
-    }
-
-    private class JoinModel
-    {
-        [Required(ErrorMessage = "Name is required")]
-        [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
-        public string PlayerName { get; set; } = string.Empty;
-        
-        [Required(ErrorMessage = "Room code is required")]
-        [RegularExpression(@"^DRAFT-[A-Z0-9]{4}$", ErrorMessage = "Room code must be in format DRAFT-XXXX")]
-        public string RoomCode { get; set; } = string.Empty;
     }
 }

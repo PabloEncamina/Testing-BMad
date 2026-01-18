@@ -210,7 +210,7 @@ public class RoomHub : Hub
             }
 
             // Initialize new game with same players
-            await _gameService.InitializeGameAsync(roomCode, room);
+            await _gameService.InitializeGameAsync(roomCode, room, playerName);
             
             // Notify all players to refresh
             await Clients.Group($"Room_{roomCode}_All").SendAsync("NewRoundStarted", roomCode);

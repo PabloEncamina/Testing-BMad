@@ -11,7 +11,7 @@ namespace NbaCardGame.Server.Features.Game;
 
 public interface IGameService
 {
-    Task<GameState> InitializeGameAsync(string roomCode, Room room);
+    Task<GameState> InitializeGameAsync(string roomCode, Room room, string requestingPlayerName);
     Task<GameState?> GetGameStateAsync(string roomCode);
     Task<GameState> DrawCardAsync(string roomCode, string playerName);
     Task<GameState> ChangeCardAsync(string roomCode, string playerName);
@@ -47,8 +47,14 @@ public class GameService : IGameService
         _logger = logger;
     }
 
-    public async Task<GameState> InitializeGameAsync(string roomCode, Room room)
+    public async Task<GameState> InitializeGameAsync(string roomCode, Room room, string requestingPlayerName)
     {
+        // Authorization: Only room creator can start the game
+        if (!room.CreatorName.Equals(requestingPlayerName, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new UnauthorizedAccessException($"Only the room creator ({room.CreatorName}) can start the game");
+        }
+
         var allPlayers = _playersSeeder.GetAllPlayers();
         var shuffledDeck = _cardDeckService.ShuffleDeck(allPlayers.ToList());
         var turnOrder = Enumerable.Range(0, room.PlayerNames.Count).OrderBy(_ => _random.Next()).ToList();
@@ -115,7 +121,7 @@ public class GameService : IGameService
             var newCard = _cardDeckService.DrawCard(gameState.DeckRemaining);
             player.Cards.Clear();
             player.Cards.Add(newCard);
-            
+            player.RemainingChanges--;
             await SaveGameStateAsync(gameState);
             _logger.LogInformation("Player {PlayerName} drew new card in room {RoomCode}", playerName, roomCode);
             
