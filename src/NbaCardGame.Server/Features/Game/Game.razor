@@ -3,6 +3,7 @@
 @inject IGameService GameService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<Resources.SharedResources> Localizer
+@inject ILogger<Game> Logger
 @implements IAsyncDisposable
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 @using Microsoft.AspNetCore.SignalR.Client
@@ -13,10 +14,11 @@
 @using NbaCardGame.Server.Features.Rooms
 @using NbaCardGame.Server.Components.Shared
 @using NbaCardGame.Server.Shared.Models
+@using Microsoft.AspNetCore.Components
 @using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.Logging
 
 @rendermode @(RenderMode.InteractiveServer)
-
 
 <PageTitle>@Localizer["GameTitle"] - @RoomCode</PageTitle>
 
@@ -39,207 +41,226 @@
     </div>
 }
 
-<div class="container-fluid mt-3">
-    @if (gameState == null)
-    {
-        <div class="text-center">
-            <div class="spinner-border" role="status">
+@* Poker Table Scene *@
+@if (gameState == null)
+{
+    <div class="poker-table-container">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+            <div class="spinner-border text-light" role="status" style="width: 3rem; height: 3rem;">
                 <span class="visually-hidden">@Localizer["Loading"]...</span>
             </div>
+            <p class="text-white mt-3">@Localizer["Loading"]...</p>
         </div>
-    }
-    else
-    {
-        <div class="row">
-            <div class="col-md-8">
-                <div class="card mb-3">
-                    <div class="card-header bg-primary text-white">
-                        <h5 class="mb-0">
-                            @Localizer["RoomCodeLabel"] <strong>@gameState.RoomCode</strong> | 
-                            @Localizer["CurrentPhase"] <span class="badge bg-light text-dark">@GetPhaseName(gameState.CurrentPhase)</span> |
-                            @Localizer["SelectedStatLabel"] <span class="badge bg-success">@gameState.ActiveStat</span>
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        @if (gameState.CurrentPlayer != null)
-                        {
-                            <h6>@Localizer["CurrentPlayerTurn"]: <strong>@gameState.CurrentPlayer.Name</strong></h6>
-                            
-                            @if (gameState.CurrentPhase == GamePhase.CardChanges)
-                            {
-                                <div class="alert alert-info">
-                                    @Localizer["PhaseCardChanges"]: @Localizer["HowToPlayStep3"]
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <h6>@Localizer["YourCard"]:</h6>
-                                    @if (gameState.CurrentPlayer.Cards.Count > 0)
-                                    {
-                                        var card = gameState.CurrentPlayer.Cards[0];
-                                        <div class="card-container @(isCardAnimating ? "card-flipping" : "") @(showKeepCheckmark ? "card-kept" : "")" style="max-width: 300px;">
-                                            <div class="card player-card">
-                                                <div class="card-body">
-                                                    <h5 class="card-title">@card.Name</h5>
-                                                    <p class="mb-1"><strong>@gameState.ActiveStat:</strong> @GetStatValue(card, gameState.ActiveStat)</p>
-                                                    <small class="text-muted">
-                                                        PPG: @card.PPG | RPG: @card.RPG | APG: @card.APG<br/>
-                                                        SPG: @card.SPG | 3PM: @card.ThreePM | FG%: @card.FGPercent
-                                                    </small>
-                                                </div>
-                                            </div>
-                                            @if (showKeepCheckmark)
-                                            {
-                                                <div class="keep-checkmark">✓</div>
-                                            }
-                                        </div>
-                                    }
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <RemainingChangesIndicator RemainingChanges="@gameState.CurrentPlayer.RemainingChanges" MaxChanges="3" />
-                                </div>
-                                
-                                @if (gameState.CurrentPhase == GamePhase.CardChanges)
-                                {
-                                    <div class="action-buttons">
-                                        <button class="btn btn-warning" 
-                                                @onclick="DrawCard" 
-                                                disabled="@(gameState.CurrentPlayer.RemainingChanges == 0)"
-                                                title="@Localizer["DrawCardTooltip"]">
-                                            @if (gameState.CurrentPlayer.RemainingChanges == 0)
-                                            {
-                                                <text>@Localizer["NoChangesLeft"]</text>
-                                            }
-                                            else
-                                            {
-                                                <text>@Localizer["DrawNewCardButton"]</text>
-                                            }
-                                        </button>
-                                        <button class="btn btn-success" 
-                                                @onclick="KeepCard"
-                                                title="@Localizer["KeepCardTooltip"]">
-                                            @Localizer["KeepCardButton"]
-                                        </button>
-                                    </div>
-                                }
-                                else if (gameState.CurrentPhase == GamePhase.Steal)
-                                {
-                                    <div class="action-buttons">
-                                        <button class="btn btn-danger btn-lg" 
-                                                @onclick="ShowStealConfirmation"
-                                                title="@Localizer["StealCardTooltip"]">
-                                            @Localizer["StealCard"]
-                                        </button>
-                                    </div>
-                                }
-                            }
-                            else if (gameState.CurrentPhase == GamePhase.FinalDraw)
-                            {
-                                var lastPlayer = gameState.Players.OrderByDescending(p => p.TurnOrder).FirstOrDefault();
-                                var isLastPlayer = lastPlayer?.Name == gameState.CurrentPlayer.Name;
-                                
-                                <div class="alert alert-warning">
-                                    @Localizer["PhaseFinalDraw"]: @Localizer["FinalDrawInfo"]
-                                </div>
-                                
-                                @if (gameState.CurrentPlayer.Cards.Count > 0)
-                                {
-                                    var card = gameState.CurrentPlayer.Cards[0];
-                                    <div class="mb-3">
-                                        <h6>@Localizer["YourCard"]:</h6>
-                                        <div class="card" style="max-width: 300px;">
-                                            <div class="card-body">
-                                                <h5 class="card-title">@card.Name</h5>
-                                                <p class="mb-1"><strong>@gameState.ActiveStat:</strong> @GetStatValue(card, gameState.ActiveStat)</p>
-                                                <small class="text-muted">
-                                                    PPG: @card.PPG | RPG: @card.RPG | APG: @card.APG<br/>
-                                                    SPG: @card.SPG | 3PM: @card.ThreePM | FG%: @card.FGPercent
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                }
-                                
-                                @if (isLastPlayer)
-                                {
-                                    <button class="btn btn-primary btn-lg" @onclick="DrawFinalCard" disabled="@(gameState.CurrentPlayer.Cards.Count > 1)">
-                                        @if (gameState.CurrentPlayer.Cards.Count > 1)
-                                        {
-                                            <text>@Localizer["FinalCardDrawn"]</text>
-                                        }
-                                        else
-                                        {
-                                            <text>@Localizer["DrawFinalCard"]</text>
-                                        }
-                                    </button>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-info">
-                                        @string.Format(Localizer["WaitingForFinalDraw"], lastPlayer?.Name ?? "")
-                                    </div>
-                                }
-                            }
-                        }
-                        else if (gameState.IsCompleted)
-                        {
-                            <div class="alert alert-success">
-                                <h5>@Localizer["GameCompleted"]</h5>
-                                <p><strong>@Localizer["Winner"]:</strong> @gameState.WinnerName</p>
-                                <p><strong>@Localizer["Eliminated"]:</strong> @gameState.EliminatedPlayerName</p>
-                            </div>
-                            
-                            @if (!showCountdown && !revealComplete)
-                            {
-                                @* TODO: Check if current user is creator - for now show button to all *@
-                                <button class="btn btn-primary btn-lg" @onclick="TriggerReveal">
-                                    @Localizer["PrepareReveal"]
-                                </button>
-                            }
-                            else if (!revealComplete)
-                            {
-                                <div class="alert alert-info">
-                                    @Localizer["WaitingForReveal"]
-                                </div>
-                            }
-                        }
-                    </div>
-                </div>
+    </div>
+}
+else
+{
+    var isMyTurn = gameState.CurrentPlayer?.Name.Equals(CurrentPlayerName, StringComparison.OrdinalIgnoreCase) ?? false;
+    var myPlayer = gameState.Players.FirstOrDefault(p => p.Name.Equals(CurrentPlayerName, StringComparison.OrdinalIgnoreCase));
+    var lastPlayerInOrder = gameState.Players.OrderByDescending(p => p.TurnOrder).FirstOrDefault();
+    var amILastPlayer = lastPlayerInOrder?.Name.Equals(CurrentPlayerName, StringComparison.OrdinalIgnoreCase) ?? false;
+    
+    <div class="poker-table-container">
+        @* The Poker Table *@
+        <div class="poker-table">
+            @* Players around the table *@
+            @foreach (var (player, index) in gameState.Players.Select((p, i) => (p, i)))
+            {
+                var position = GetPlayerPosition(index, gameState.Players.Count, CurrentPlayerName, gameState.Players);
+                var isActive = player.Name == gameState.CurrentPlayer?.Name;
+                var isCurrentPlayer = player.Name.Equals(CurrentPlayerName, StringComparison.OrdinalIgnoreCase);
+                var showCard = isCurrentPlayer || gameState.IsCompleted;
+                var card = player.Cards.Count > 0 ? player.Cards[0] : null;
+                
+                <PlayerSeat 
+                    PlayerName="@player.Name"
+                    Position="@position"
+                    TotalPlayers="@gameState.Players.Count"
+                    Card="@card"
+                    ActiveStat="@gameState.ActiveStat"
+                    CardCount="@player.Cards.Count"
+                    RemainingChanges="@player.RemainingChanges"
+                    IsReady="@player.IsReady"
+                    IsActive="@isActive"
+                    IsCurrentPlayer="@isCurrentPlayer"
+                    ShowCard="@showCard"
+                    PlayerColor="@GetPlayerColor(player.Name)" />
+            }
+            
+            @* Deck in center of table *@
+            <div class="table-center-deck">
+                <CardDeck 
+                    CardsRemaining="@gameState.DeckRemaining.Count"
+                    ShowCounter="false"
+                    IsShuffling="@isShuffling"
+                    IsMaterializing="@(gameState.CurrentPhase == GamePhase.CardChanges && !hasMaterialized)"
+                    IsActive="@(gameState.CurrentPlayer != null)" />
             </div>
             
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">@Localizer["AllPlayers"]</h6>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        @foreach (var player in gameState.Players)
-                        {
-                            <li class="list-group-item @(player == gameState.CurrentPlayer ? "bg-light" : "")">
-                                <strong>@player.Name</strong>
-                                @if (player == gameState.CurrentPlayer)
-                                {
-                                    <span class="badge bg-primary">@Localizer["StatusActive"]</span>
-                                }
-                                @if (player.IsReady)
-                                {
-                                    <span class="badge bg-success">@Localizer["StatusReady"]</span>
-                                }
-                                <br/>
-                                <small>@Localizer["YourCard"]: @player.Cards.Count | @Localizer["ChangesRemaining"]: @player.RemainingChanges</small>
-                            </li>
-                        }
-                    </ul>
-                </div>
+            @* Deck counter *@
+            <div class="table-deck-counter">
+                🃏 @gameState.DeckRemaining.Count
             </div>
         </div>
         
-        @if (!string.IsNullOrEmpty(errorMessage))
+        @* Phase Indicator *@
+        <div class="phase-indicator @GetPlayerColorClass(gameState.CurrentPlayer?.Name)">
+            <div style="text-align: center;">
+                @GetPhaseName(gameState.CurrentPhase) • @gameState.ActiveStat
+                @if (gameState.CurrentPlayer != null)
+                {
+                    <div style="margin-top: 0.5rem; font-size: 0.9em;">
+                        Turno: <strong style="color: @GetPlayerColor(gameState.CurrentPlayer.Name);">@gameState.CurrentPlayer.Name</strong>
+                    </div>
+                }
+            </div>
+        </div>
+        
+        @* Changes Indicator (for current player) *@
+        @if (isMyTurn && gameState.CurrentPhase == GamePhase.CardChanges)
         {
-            <div class="alert alert-danger mt-3">@errorMessage</div>
+            <div class="changes-indicator">
+                <div>Cambios Restantes</div>
+                <div class="changes-counter">
+                    @for (int i = 0; i < 3; i++)
+                    {
+                        <div class="change-dot @(i < gameState.CurrentPlayer!.RemainingChanges ? "available" : "used")"></div>
+                    }
+                </div>
+            </div>
         }
-    }
-    
+        
+        @* Action Buttons *@
+        @if (isMyTurn)
+        {
+            <div class="player-actions">
+                @if (gameState.CurrentPhase == GamePhase.CardChanges)
+                {
+                    <button class="btn btn-warning" 
+                            @onclick="DrawCard" 
+                            disabled="@(gameState.CurrentPlayer!.RemainingChanges == 0)"
+                            title="@Localizer["DrawCardTooltip"]">
+                        @if (gameState.CurrentPlayer!.RemainingChanges == 0)
+                        {
+                            <text>@Localizer["NoChangesLeft"]</text>
+                        }
+                        else
+                        {
+                            <text>🔄 @Localizer["DrawNewCardButton"]</text>
+                        }
+                    </button>
+                    <button class="btn btn-success" 
+                            @onclick="KeepCard"
+                            title="@Localizer["KeepCardTooltip"]">
+                        ✓ @Localizer["KeepCardButton"]
+                    </button>
+                }
+                else if (gameState.CurrentPhase == GamePhase.Steal && !amILastPlayer)
+                {
+                    var currentIndex = gameState.Players.IndexOf(gameState.CurrentPlayer);
+                    var nextPlayerIndex = (currentIndex + 1) % gameState.Players.Count;
+                    var targetPlayer = gameState.Players[nextPlayerIndex];
+                    
+                    <button class="btn btn-danger" 
+                            @onclick="ShowStealConfirmation"
+                            title="@Localizer["StealCardTooltip"]">
+                        🔄 Robar carta de @targetPlayer.Name
+                    </button>
+                    <button class="btn btn-success" 
+                            @onclick="SkipSteal"
+                            title="@Localizer["KeepMyCardTooltip"]">
+                        ✓ @Localizer["KeepMyCard"]
+                    </button>
+                }
+                else if (gameState.CurrentPhase == GamePhase.FinalDraw && amILastPlayer)
+                {
+                    var myPlayerState = gameState.Players.FirstOrDefault(p => p.Name.Equals(CurrentPlayerName, StringComparison.OrdinalIgnoreCase));
+                    
+                    @if (myPlayerState?.BonusCardDrawn != null)
+                    {
+                        @* Player has drawn a bonus card and needs to choose *@
+                        <div class="bonus-card-choice">
+                            <h4 style="color: white; text-align: center; margin-bottom: 20px;">
+                                🎴 Elige qué carta quedarte
+                            </h4>
+                            <div style="display: flex; gap: 30px; justify-content: center; margin-bottom: 20px;">
+                                @* Original Card *@
+                                <div class="card-choice-option">
+                                    <h5 style="color: #FFD700; text-align: center;">Carta Original</h5>
+                                    @if (myPlayerState.Cards.Count > 0)
+                                    {
+                                        var originalCard = myPlayerState.Cards[0];
+                                        <div class="player-card-on-table" style="margin: 0 auto 15px;">
+                                            <div class="card-content">
+                                                <div class="card-player-name">@originalCard.Name</div>
+                                                <div class="card-stat-highlight">
+                                                    <span class="stat-label">@gameState.ActiveStat</span>
+                                                    <span class="stat-value">@GetStatValue(originalCard, gameState.ActiveStat)</span>
+                                                </div>
+                                                <div class="card-all-stats">
+                                                    <div><strong>PPG:</strong> @originalCard.PPG.ToString("F1")</div>
+                                                    <div><strong>RPG:</strong> @originalCard.RPG.ToString("F1")</div>
+                                                    <div><strong>APG:</strong> @originalCard.APG.ToString("F1")</div>
+                                                    <div><strong>SPG:</strong> @originalCard.SPG.ToString("F1")</div>
+                                                    <div><strong>3PM:</strong> @originalCard.ThreePM.ToString("F1")</div>
+                                                    <div><strong>FG%:</strong> @originalCard.FGPercent.ToString("F1")%</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                    <button class="btn btn-primary btn-lg" @onclick="KeepOriginalCard">
+                                        ✓ Mantener Original
+                                    </button>
+                                </div>
+                                
+                                @* Bonus Card *@
+                                <div class="card-choice-option">
+                                    <h5 style="color: #FF8C00; text-align: center;">Carta Bonus 🎁</h5>
+                                    <div class="player-card-on-table" style="margin: 0 auto 15px; border: 3px solid #FF8C00;">
+                                        <div class="card-content">
+                                            <div class="card-player-name">@myPlayerState.BonusCardDrawn.Name</div>
+                                            <div class="card-stat-highlight">
+                                                <span class="stat-label">@gameState.ActiveStat</span>
+                                                <span class="stat-value">@GetStatValue(myPlayerState.BonusCardDrawn, gameState.ActiveStat)</span>
+                                            </div>
+                                            <div class="card-all-stats">
+                                                <div><strong>PPG:</strong> @myPlayerState.BonusCardDrawn.PPG.ToString("F1")</div>
+                                                <div><strong>RPG:</strong> @myPlayerState.BonusCardDrawn.RPG.ToString("F1")</div>
+                                                <div><strong>APG:</strong> @myPlayerState.BonusCardDrawn.APG.ToString("F1")</div>
+                                                <div><strong>SPG:</strong> @myPlayerState.BonusCardDrawn.SPG.ToString("F1")</div>
+                                                <div><strong>3PM:</strong> @myPlayerState.BonusCardDrawn.ThreePM.ToString("F1")</div>
+                                                <div><strong>FG%:</strong> @myPlayerState.BonusCardDrawn.FGPercent.ToString("F1")%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-warning btn-lg" @onclick="KeepBonusCard">
+                                        🎁 Quedarse con Bonus
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        @* Normal final draw buttons *@
+                        <button class="btn btn-warning" @onclick="DrawFinalCard">
+                            + @Localizer["DrawFinalCard"]
+                        </button>
+                        <button class="btn btn-success" @onclick="SkipFinalDraw">
+                            ✓ @Localizer["KeepCurrentCard"]
+                        </button>
+                    }
+                }
+            </div>
+        }
+        
+        @* Card Dealing Animation System *@
+        <CardDealingAnimation 
+            @ref="dealingAnimation"
+            ShowParticles="true"
+            OnDealingComplete="@OnDealingComplete" />
+    </div>
+}    
     @if (showCountdown)
     {
         <div class="countdown-overlay">
@@ -252,8 +273,10 @@
         <div class="reveal-overlay">
             <div class="reveal-container">
                 <div class="reveal-header">
-                    <h3>@Localizer["FinalResults"]</h3>
-                    <button class="btn btn-sm btn-secondary" @onclick="SkipToResults">@Localizer["SkipToResults"]</button>
+                    <h3>🏆 @Localizer["FinalResults"] 🏆</h3>
+                    <button class="btn btn-sm btn-secondary" @onclick="SkipToResults">
+                        ⏩ @Localizer["SkipToResults"]
+                    </button>
                 </div>
                 
                 @foreach (var (player, index) in revealedPlayers.Select((p, i) => (p, i)))
@@ -267,9 +290,12 @@
                         @if (isWinner && revealComplete)
                         {
                             <div class="confetti-container">
-                                @for (int i = 0; i < 50; i++)
+                                @for (int i = 0; i < 100; i++)
                                 {
-                                    <div class="confetti" style="left: @(Random.Shared.Next(0, 100))%; animation-delay: @(Random.Shared.Next(0, 2000))ms;"></div>
+                                    var randomLeft = Random.Shared.Next(0, 100);
+                                    var randomDelay = Random.Shared.Next(0, 3000);
+                                    var randomDuration = Random.Shared.Next(2000, 4000);
+                                    <div class="confetti" style="left: @(randomLeft)%; animation-delay: @(randomDelay)ms; animation-duration: @(randomDuration)ms;"></div>
                                 }
                             </div>
                         }
@@ -299,16 +325,19 @@
                                 }
                             </div>
                             
-                            @if (player.Cards.Count > 1)
+                            @if (gameState?.CurrentPhase == GamePhase.EndGame)
                             {
                                 <div class="stat-calculation">
-                                    @string.Join(" + ", player.Cards.Select(c => GetStatValue(c, gameState?.ActiveStat ?? "PPG"))) = <strong>@statValue.ToString("F1")</strong>
+                                    <span style="font-size: 18px;">📊</span>
+                                    @string.Join(" + ", player.Cards.Select(c => GetStatValue(c, gameState?.ActiveStat ?? "PPG"))) 
+                                    = <strong style="font-size: 24px; color: #FFD700;">@statValue.ToString("F1")</strong>
                                 </div>
                             }
                             else
                             {
                                 <div class="final-stat">
-                                    <strong>@Localizer["FinalStat"]:</strong> @statValue.ToString("F1")
+                                    <strong>@Localizer["FinalStat"]:</strong> 
+                                    <span style="font-size: 22px; color: #FFD700;">@statValue.ToString("F1")</span>
                                 </div>
                             }
                             
@@ -339,11 +368,14 @@
                 @if (revealComplete)
                 {
                     <div class="play-again-section">
-                        <h4>@Localizer["ReadyForNextRound"]</h4>
+                        <h4>🎮 @Localizer["ReadyForNextRound"] 🎮</h4>
+                        <p style="color: rgba(255, 255, 255, 0.8); font-size: 18px; margin-bottom: 25px;">
+                            ¿Listos para otra ronda épica?
+                        </p>
                         @* TODO: Validate if current user is creator *@
                         <div class="play-again-controls">
                             <button class="btn btn-success btn-lg" @onclick="PlayAgain">
-                                @Localizer["PlayAgain"]
+                                🔄 @Localizer["PlayAgain"]
                             </button>
                         </div>
                     </div>
@@ -351,7 +383,6 @@
             </div>
         </div>
     }
-</div>
 
 <ConfirmationDialog 
     IsVisible="@showStealConfirmation"
@@ -365,6 +396,9 @@
 @code {
     [Parameter]
     public string RoomCode { get; set; } = string.Empty;
+    
+    [SupplyParameterFromQuery(Name = "player")]
+    public string? CurrentPlayerName { get; set; }
 
     private GameState? gameState;
     private HubConnection? hubConnection;
@@ -382,16 +416,55 @@
     // Animation states for Story 4.6
     private bool isCardAnimating = false;
     private bool showKeepCheckmark = false;
+    
+    // 3D Card dealing animation states
+    private CardDealingAnimation? dealingAnimation;
+    private bool isShuffling = false;
+    private bool hasMaterialized = false;
 
     protected override async Task OnInitializedAsync()
     {
-        await LoadGameState();
-        await InitializeSignalR();
-        
-        // Start pause countdown if game is paused
-        if (gameState?.IsPaused == true)
+        try
         {
-            StartPauseCountdown();
+            if (string.IsNullOrEmpty(CurrentPlayerName))
+            {
+                errorMessage = "Player name is required. Please join the game from the lobby.";
+                Logger.LogWarning("CurrentPlayerName is null or empty for room {RoomCode}", RoomCode);
+                return;
+            }
+            
+            Logger.LogInformation("Initializing game for player {PlayerName} in room {RoomCode}", CurrentPlayerName, RoomCode);
+            
+            await LoadGameState();
+            
+            if (gameState == null)
+            {
+                errorMessage = $"Failed to load game state for room {RoomCode}. Game may not be initialized yet.";
+                Logger.LogWarning("GameState is null for room {RoomCode}", RoomCode);
+            }
+            else
+            {
+                // Trigger initial card dealing animation if game just started
+                if (gameState.CurrentPhase == GamePhase.CardChanges && 
+                    gameState.Players.All(p => p.Cards.Count > 0))
+                {
+                    await Task.Delay(500); // Small delay for UI to render
+                    await TriggerInitialDeal();
+                }
+            }
+            
+            await InitializeSignalR();
+            
+            // Start pause countdown if game is paused
+            if (gameState?.IsPaused == true)
+            {
+                StartPauseCountdown();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error during initialization: {ex.Message}";
+            Logger.LogError(ex, "Error in OnInitializedAsync for room {RoomCode}", RoomCode);
         }
     }
 
@@ -420,10 +493,10 @@
             .WithUrl(NavigationManager.ToAbsoluteUri("/roomhub"))
             .Build();
 
-        hubConnection.On<GameState>("GameStateUpdated", (updatedState) =>
+        hubConnection.On<GameState>("GameStateUpdated", async (updatedState) =>
         {
             gameState = updatedState;
-            InvokeAsync(StateHasChanged);
+            await InvokeAsync(StateHasChanged);
         });
 
         hubConnection.On("ReceiveRevealCountdown", async () =>
@@ -445,10 +518,22 @@
     {
         try
         {
+            Logger.LogInformation("Loading game state for room {RoomCode}", RoomCode);
             gameState = await GameService.GetGameStateAsync(RoomCode);
+            
+            if (gameState == null)
+            {
+                Logger.LogWarning("Game state returned null for room {RoomCode}", RoomCode);
+            }
+            else
+            {
+                Logger.LogInformation("Game state loaded successfully for room {RoomCode}. Phase: {Phase}, Players: {PlayerCount}", 
+                    RoomCode, gameState.CurrentPhase, gameState.Players?.Count ?? 0);
+            }
         }
         catch (Exception ex)
         {
+            Logger.LogError(ex, "Failed to load game state for room {RoomCode}", RoomCode);
             errorMessage = $"Failed to load game: {ex.Message}";
         }
     }
@@ -463,20 +548,35 @@
             
             // Trigger flip animation
             isCardAnimating = true;
+            
+            // Trigger deck animation
+            isShuffling = true;
             await InvokeAsync(StateHasChanged);
+            await Task.Delay(200);
+            
+            // Deal single card animation to current player
+            if (dealingAnimation != null)
+            {
+                var currentPlayerIndex = gameState.Players.IndexOf(gameState.CurrentPlayer);
+                var targetPosition = GetPlayerPosition(currentPlayerIndex, gameState.Players.Count, CurrentPlayerName, gameState.Players);
+                await dealingAnimation.DealSingleCard(targetPosition);
+            }
             
             await GameService.DrawCardAsync(RoomCode, gameState.CurrentPlayer.Name);
             // Reload game state to get updated card
             await LoadGameState();
-            // Animation completes after 400ms
-            await Task.Delay(400);
+            
+            // Animation completes after 800ms
+            await Task.Delay(600);
             isCardAnimating = false;
+            isShuffling = false;
             await InvokeAsync(StateHasChanged);
         }
         catch (Exception ex)
         {
             errorMessage = ex.Message;
             isCardAnimating = false;
+            isShuffling = false;
         }
     }
 
@@ -542,6 +642,24 @@
     private void CancelSteal()
     {
         showStealConfirmation = false;
+    }
+
+    private async Task SkipSteal()
+    {
+        if (string.IsNullOrEmpty(CurrentPlayerName)) return;
+        
+        try
+        {
+            errorMessage = string.Empty;
+            await GameService.SkipStealAsync(RoomCode, CurrentPlayerName);
+            // Reload game state
+            await LoadGameState();
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
     }
 
     private async Task TriggerReveal()
@@ -632,10 +750,14 @@
     private string GetRankText(int position, int totalPlayers)
     {
         if (position == 1)
-            return Localizer["FirstPlace"];
+            return "🥇 " + Localizer["FirstPlace"] + " - ¡CAMPEÓN!";
+        if (position == 2)
+            return "🥈 " + $"{position}{GetOrdinalSuffix(position)} {Localizer["Place"]}";
+        if (position == 3)
+            return "🥉 " + $"{position}{GetOrdinalSuffix(position)} {Localizer["Place"]}";
         if (position == totalPlayers)
-            return $"{position}{GetOrdinalSuffix(position)} {Localizer["Place"]}";
-        return $"{position}{GetOrdinalSuffix(position)} {Localizer["Place"]}";
+            return "💔 " + $"{position}{GetOrdinalSuffix(position)} {Localizer["Place"]}";
+        return $"#{position} - {position}{GetOrdinalSuffix(position)} {Localizer["Place"]}";
     }
 
     private string GetOrdinalSuffix(int number)
@@ -671,12 +793,85 @@
 
     private async Task DrawFinalCard()
     {
-        if (gameState?.CurrentPlayer == null) return;
+        if (string.IsNullOrEmpty(CurrentPlayerName)) return;
         
         try
         {
             errorMessage = string.Empty;
-            await GameService.FinalDrawCardAsync(RoomCode, gameState.CurrentPlayer.Name);
+            
+            // Trigger deck draw animation
+            isShuffling = true;
+            await InvokeAsync(StateHasChanged);
+            
+            // Get current player index for animation
+            var currentPlayer = gameState?.Players.FirstOrDefault(p => p.Name == CurrentPlayerName);
+            if (currentPlayer != null && dealingAnimation != null)
+            {
+                var playerIndex = gameState!.Players.IndexOf(currentPlayer);
+                var targetPosition = GetPlayerPosition(playerIndex, gameState.Players.Count, CurrentPlayerName, gameState.Players);
+                await dealingAnimation.DealSingleCard(targetPosition);
+            }
+            
+            await GameService.FinalDrawCardAsync(RoomCode, CurrentPlayerName);
+            // Reload game state
+            await LoadGameState();
+            await InvokeAsync(StateHasChanged); // Force UI update with BonusCard
+            
+            await Task.Delay(800);
+            isShuffling = false;
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+            isShuffling = false;
+        }
+    }
+
+    private async Task SkipFinalDraw()
+    {
+        if (string.IsNullOrEmpty(CurrentPlayerName)) return;
+        
+        try
+        {
+            errorMessage = string.Empty;
+            await GameService.SkipFinalDrawAsync(RoomCode, CurrentPlayerName);
+            // Reload game state
+            await LoadGameState();
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+
+    private async Task KeepBonusCard()
+    {
+        if (string.IsNullOrEmpty(CurrentPlayerName)) return;
+        
+        try
+        {
+            errorMessage = string.Empty;
+            await GameService.KeepBonusCardAsync(RoomCode, CurrentPlayerName);
+            // Reload game state
+            await LoadGameState();
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+
+    private async Task KeepOriginalCard()
+    {
+        if (string.IsNullOrEmpty(CurrentPlayerName)) return;
+        
+        try
+        {
+            errorMessage = string.Empty;
+            await GameService.KeepOriginalCardAsync(RoomCode, CurrentPlayerName);
             // Reload game state
             await LoadGameState();
             await InvokeAsync(StateHasChanged);
@@ -715,5 +910,89 @@
             await hubConnection.InvokeAsync("LeaveRoomGroup", RoomCode);
             await hubConnection.DisposeAsync();
         }
+    }
+    
+    // Animation helper methods
+    private async Task TriggerInitialDeal()
+    {
+        if (dealingAnimation != null && gameState != null)
+        {
+            hasMaterialized = true;
+            await Task.Delay(1200); // Wait for deck materialization
+            
+            // Calculate positions for all players (relative to current player)
+            var playerPositions = gameState.Players
+                .Select((p, index) => GetPlayerPosition(index, gameState.Players.Count, CurrentPlayerName, gameState.Players))
+                .ToList();
+            
+            await dealingAnimation.StartDealingAnimation(playerPositions, 1); // Deal 1 card to each player
+        }
+    }
+    
+    private async Task OnDealingComplete()
+    {
+        // Called when dealing animation completes
+        await InvokeAsync(StateHasChanged);
+        Logger.LogInformation("Card dealing animation completed for room {RoomCode}", RoomCode);
+    }
+    
+    private string GetPlayerPosition(int playerIndex, int totalPlayers, string currentPlayerName, List<PlayerState> players)
+    {
+        // Encuentra el índice del jugador actual
+        var currentPlayerIndex = players.FindIndex(p => p.Name.Equals(currentPlayerName, StringComparison.OrdinalIgnoreCase));
+        if (currentPlayerIndex == -1) currentPlayerIndex = 0;
+        
+        // Calcula la posición relativa de este jugador respecto al jugador actual
+        var relativePosition = (playerIndex - currentPlayerIndex + totalPlayers) % totalPlayers;
+        
+        // El jugador actual siempre está en "bottom" (posición 0 relativa)
+        // Los demás se distribuyen alrededor
+        if (totalPlayers == 2)
+        {
+            return relativePosition == 0 ? "bottom" : "top";
+        }
+        else if (totalPlayers == 3)
+        {
+            return relativePosition switch
+            {
+                0 => "bottom",  // Jugador actual
+                1 => "left",    // Siguiente jugador
+                2 => "right",   // Jugador anterior
+                _ => "bottom"
+            };
+        }
+        else // 4 or more players
+        {
+            return relativePosition switch
+            {
+                0 => "bottom",  // Jugador actual
+                1 => "left",    // Siguiente jugador
+                2 => "top",     // Jugador opuesto
+                3 => "right",   // Jugador anterior
+                _ => "bottom"
+            };
+        }
+    }
+    
+    private string GetPlayerColor(string playerName)
+    {
+        if (gameState == null || string.IsNullOrEmpty(playerName)) return "#FFD700";
+        
+        var playerIndex = gameState.Players.FindIndex(p => p.Name.Equals(playerName, StringComparison.OrdinalIgnoreCase));
+        if (playerIndex == -1) return "#FFD700";
+        
+        // Colores vibrantes para cada jugador
+        var colors = new[] { "#00D9FF", "#FF3D71", "#00E676", "#FFD600" };
+        return colors[playerIndex % colors.Length];
+    }
+    
+    private string GetPlayerColorClass(string? playerName)
+    {
+        if (gameState == null || string.IsNullOrEmpty(playerName)) return "player-color-0";
+        
+        var playerIndex = gameState.Players.FindIndex(p => p.Name.Equals(playerName, StringComparison.OrdinalIgnoreCase));
+        if (playerIndex == -1) return "player-color-0";
+        
+        return $"player-color-{playerIndex}";
     }
 }

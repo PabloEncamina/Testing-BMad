@@ -1,0 +1,58 @@
+@* Card Deck Component - Visual representation of the deck with 3D animations *@
+
+<div class="card-deck-container">
+    <div class="card-deck @deckClass" @ref="deckElement">
+        @for (int i = 0; i < Math.Min(5, CardsRemaining); i++)
+        {
+            <div class="deck-card"></div>
+        }
+        
+        @if (ShowCounter)
+        {
+            <div class="deck-counter" title="Cartas restantes en el mazo">
+                @CardsRemaining
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int CardsRemaining { get; set; } = 0;
+    
+    [Parameter]
+    public bool ShowCounter { get; set; } = true;
+    
+    [Parameter]
+    public bool IsShuffling { get; set; } = false;
+    
+    [Parameter]
+    public bool IsMaterializing { get; set; } = false;
+    
+    [Parameter]
+    public bool IsActive { get; set; } = false;
+    
+    private ElementReference deckElement;
+    private string deckClass => BuildDeckClass();
+    
+    private string BuildDeckClass()
+    {
+        var classes = new List<string>();
+        
+        if (IsShuffling) classes.Add("shuffling");
+        if (IsMaterializing) classes.Add("materializing");
+        if (IsActive) classes.Add("active");
+        
+        return string.Join(" ", classes);
+    }
+    
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Trigger materialization animation on first render
+            await Task.Delay(100);
+            StateHasChanged();
+        }
+    }
+}

@@ -42,8 +42,20 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[E:/Testing BMad/src/NbaCardGame.Server/Components/Shared/CardDealingAnimation.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2FyZERlYWxpbmdBbmltYXRpb24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Testing BMad/src/NbaCardGame.Server/Components/Shared/CardDeck.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2FyZERlY2sucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
 [E:/Testing BMad/src/NbaCardGame.Server/Components/Shared/LanguageSwitcher.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcTGFuZ3VhZ2VTd2l0Y2hlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Testing BMad/src/NbaCardGame.Server/Components/Shared/PlayerSeat.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcUGxheWVyU2VhdC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [E:/Testing BMad/src/NbaCardGame.Server/Components/_Imports.razor]

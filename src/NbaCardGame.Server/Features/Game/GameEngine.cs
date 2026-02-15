@@ -49,7 +49,7 @@ public class GameEngine : IGameEngine
         gameState.WinnerName = winner.Player.Name;
         gameState.EliminatedPlayerName = eliminated.Player.Name;
         gameState.IsCompleted = true;
-
+gameState.CurrentPhase = GamePhase.EndGame;
         return gameState;
     }
 }

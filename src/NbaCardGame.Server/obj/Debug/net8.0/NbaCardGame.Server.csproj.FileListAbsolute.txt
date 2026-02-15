@@ -83,7 +83,6 @@ E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\staticwebassets.build.js
 E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\staticwebassets.development.json
 E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\swae.build.ex.cache
-E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\NbaCardG.BCB893AD.Up2Date
 E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\NbaCardGame.Server.dll
 E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\refint\NbaCardGame.Server.dll
@@ -96,3 +95,5 @@ E:\Testing BMad\src\NbaCardGame.Server\bin\Debug\net8.0\Microsoft.AspNetCore.Com
 E:\Testing BMad\src\NbaCardGame.Server\bin\Debug\net8.0\Microsoft.AspNetCore.Components.Web.dll
 E:\Testing BMad\src\NbaCardGame.Server\bin\Debug\net8.0\Microsoft.AspNetCore.Metadata.dll
 E:\Testing BMad\src\NbaCardGame.Server\bin\Debug\net8.0\Microsoft.JSInterop.dll
+E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\en\NbaCardGame.Server.resources.cs
+E:\Testing BMad\src\NbaCardGame.Server\obj\Debug\net8.0\es\NbaCardGame.Server.resources.cs

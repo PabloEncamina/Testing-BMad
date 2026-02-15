@@ -1,5 +1,6 @@
 @page "/lobby/{roomCode}"
 
+@using System
 @using System.Linq
 @using System.Text.Json
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
@@ -84,16 +85,7 @@
                         }
                     </button>
                     
-                    @* Debug info *@
-                    <div class="mt-2">
-                        <small class="text-muted">
-                            Debug: isCreator=@isCreator | 
-                            CanStart=@room.CanStart | 
-                            Status=@room.Status | 
-                            PlayerName=@CurrentPlayerName
-                        </small>
-                    </div>
-                    
+                  
                     @if (!room.CanStart)
                     {
                         <p class="text-muted mt-2">@Localizer["WaitingForPlayers"]</p>
@@ -168,10 +160,23 @@
                 InvokeAsync(StateHasChanged);
             });
 
-            hubConnection.On<string>("GameStarted", (roomCode) =>
+            hubConnection.On<string>("GameStarted", async (roomCode) =>
             {
-                debugMessage = $"SignalR received GameStarted event for {roomCode}";
-                NavigationManager.NavigateTo($"/game/{roomCode}?player={CurrentPlayerName}");
+                debugMessage = $"SignalR received GameStarted event for {roomCode}. CurrentPlayerName: {CurrentPlayerName}";
+                await InvokeAsync(StateHasChanged);
+                await Task.Delay(100); // Small delay to ensure UI updates
+                
+                if (string.IsNullOrEmpty(CurrentPlayerName))
+                {
+                    debugMessage = "ERROR: CurrentPlayerName is null when trying to navigate to game";
+                    await InvokeAsync(StateHasChanged);
+                    return;
+                }
+                
+                var gameUrl = $"/game/{roomCode}?player={Uri.EscapeDataString(CurrentPlayerName)}";
+                debugMessage = $"Navigating to: {gameUrl}";
+                await InvokeAsync(StateHasChanged);
+                NavigationManager.NavigateTo(gameUrl);
             });
 
             await hubConnection.StartAsync();

@@ -228,7 +228,28 @@
     <value>Estadística Activa</value>
   </data>
   <data name="StealCard" xml:space="preserve">
-    <value>Robar Carta</value>
+    <value>Robar Carta al Siguiente</value>
+  </data>
+  <data name="KeepMyCard" xml:space="preserve">
+    <value>Quedarse con Mi Carta</value>
+  </data>
+  <data name="StealChoice" xml:space="preserve">
+    <value>Decisión de Robo</value>
+  </data>
+  <data name="StealChoiceDescription" xml:space="preserve">
+    <value>Puedes robar la carta del siguiente jugador o quedarte con tu carta actual</value>
+  </data>
+  <data name="KeepMyCardTooltip" xml:space="preserve">
+    <value>Mantener tu carta actual y pasar al siguiente jugador</value>
+  </data>
+  <data name="LastPlayerNoSteal" xml:space="preserve">
+    <value>Último Jugador</value>
+  </data>
+  <data name="LastPlayerNoStealDescription" xml:space="preserve">
+    <value>Eres el último en el orden de turnos. No hay jugadores después de ti para robar</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continuar</value>
   </data>
   <data name="StealConfirmTitle" xml:space="preserve">
     <value>Confirmar Robo</value>
@@ -248,11 +269,20 @@
   <data name="DrawFinalCard" xml:space="preserve">
     <value>Robar Carta Final</value>
   </data>
+  <data name="KeepCurrentCard" xml:space="preserve">
+    <value>Quedarse con la Carta Actual</value>
+  </data>
+  <data name="FinalDrawChoice" xml:space="preserve">
+    <value>Elección Final</value>
+  </data>
+  <data name="FinalDrawChoiceDescription" xml:space="preserve">
+    <value>Puedes robar una carta adicional para sumar sus estadísticas, o quedarte con tu carta actual</value>
+  </data>
   <data name="FinalCardDrawn" xml:space="preserve">
     <value>Carta Final Robada</value>
   </data>
   <data name="WaitingForFinalDraw" xml:space="preserve">
-    <value>Esperando a {0} para robar la carta final...</value>
+    <value>Esperando a {0} para decidir sobre la carta final...</value>
   </data>
   <data name="GameCompleted" xml:space="preserve">
     <value>¡Juego Completado!</value>

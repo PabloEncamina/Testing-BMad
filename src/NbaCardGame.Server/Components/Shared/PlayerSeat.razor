@@ -1,0 +1,98 @@
+@* Player Seat Component - Represents a player's position at the poker table *@
+
+<div class="player-seat" 
+     data-position="@Position" 
+     data-total="@TotalPlayers">
+    
+    @* Player Info Card *@
+    <div class="player-info @(IsActive ? "active" : "")">
+        <div class="player-name" style="color: @PlayerColor;">@PlayerName</div>
+        <div class="player-status">
+            <span title="Cambios restantes">🔄 @RemainingChanges</span>
+            @if (IsReady)
+            {
+                <span title="Listo">✓</span>
+            }
+        </div>
+    </div>
+    
+    @* Player's Card on Table *@
+    @if (Card != null && ShowCard)
+    {
+        <div class="player-card-on-table @(IsActive ? "active" : "") @(IsCurrentPlayer ? "current-player" : "")">
+            <div class="card-content">
+                <div class="card-player-name">@Card.Name</div>
+                
+                <div class="card-stat-highlight">
+                    <span class="stat-label">@ActiveStat</span>
+                    <span class="stat-value">@GetStatValue(Card, ActiveStat)</span>
+                </div>
+                
+                <div class="card-all-stats">
+                    <div><strong>PPG:</strong> @Card.PPG.ToString("F1")</div>
+                    <div><strong>RPG:</strong> @Card.RPG.ToString("F1")</div>
+                    <div><strong>APG:</strong> @Card.APG.ToString("F1")</div>
+                    <div><strong>SPG:</strong> @Card.SPG.ToString("F1")</div>
+                    <div><strong>3PM:</strong> @Card.ThreePM.ToString("F1")</div>
+                    <div><strong>FG%:</strong> @Card.FGPercent.ToString("F1")%</div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (!ShowCard && CardCount > 0)
+    {
+        @* Hidden card (opponent's card) *@
+        <div class="player-card-on-table hidden">
+            <div class="card-content"></div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string PlayerName { get; set; } = string.Empty;
+    
+    [Parameter]
+    public string Position { get; set; } = "bottom"; // top, right, bottom, left
+    
+    [Parameter]
+    public int TotalPlayers { get; set; } = 4;
+    
+    [Parameter]
+    public NbaCardGame.Server.Shared.Models.NbaCard? Card { get; set; }
+    
+    [Parameter]
+    public string ActiveStat { get; set; } = "PPG";
+    
+    [Parameter]
+    public int CardCount { get; set; } = 0;
+    
+    [Parameter]
+    public int RemainingChanges { get; set; } = 3;
+    
+    [Parameter]
+    public bool IsReady { get; set; } = false;
+    
+    [Parameter]
+    public bool IsActive { get; set; } = false;
+    
+    [Parameter]
+    public bool IsCurrentPlayer { get; set; } = false;
+    
+    [Parameter]
+    public bool ShowCard { get; set; } = false; // Show actual card or hidden
+    
+    [Parameter]
+    public string PlayerColor { get; set; } = "#FFD700";
+    
+    private string GetStatValue(NbaCardGame.Server.Shared.Models.NbaCard card, string stat) => stat switch
+    {
+        "PPG" => card.PPG.ToString("F1"),
+        "RPG" => card.RPG.ToString("F1"),
+        "APG" => card.APG.ToString("F1"),
+        "SPG" => card.SPG.ToString("F1"),
+        "ThreePM" => card.ThreePM.ToString("F1"),
+        "FGPercent" => card.FGPercent.ToString("F1"),
+        _ => "N/A"
+    };
+}

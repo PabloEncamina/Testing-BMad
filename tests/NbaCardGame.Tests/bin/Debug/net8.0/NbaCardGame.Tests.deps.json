@@ -81,9 +81,9 @@
       },
       "bunit.core/1.29.5": {
         "dependencies": {
-          "Microsoft.AspNetCore.Components": "8.0.6",
+          "Microsoft.AspNetCore.Components": "8.0.23",
           "Microsoft.Extensions.Logging": "8.0.1",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.2"
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
         },
         "runtime": {
           "lib/net8.0/Bunit.Core.dll": {
@@ -98,7 +98,7 @@
           "AngleSharp.Css": "1.0.0-beta.139",
           "AngleSharp.Diffing": "0.18.2",
           "Microsoft.AspNetCore.Components.Authorization": "8.0.6",
-          "Microsoft.AspNetCore.Components.Web": "8.0.6",
+          "Microsoft.AspNetCore.Components.Web": "8.0.23",
           "Microsoft.AspNetCore.Components.WebAssembly": "8.0.6",
           "Microsoft.AspNetCore.Components.WebAssembly.Authentication": "8.0.6",
           "Microsoft.Extensions.Localization.Abstractions": "8.0.6",
@@ -203,34 +203,34 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Authorization/8.0.6": {
+      "Microsoft.AspNetCore.Authorization/8.0.23": {
         "dependencies": {
-          "Microsoft.AspNetCore.Metadata": "8.0.6",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.2",
+          "Microsoft.AspNetCore.Metadata": "8.0.23",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Authorization.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.624.26909"
+            "fileVersion": "8.0.2325.60905"
           }
         }
       },
-      "Microsoft.AspNetCore.Components/8.0.6": {
+      "Microsoft.AspNetCore.Components/8.0.23": {
         "dependencies": {
-          "Microsoft.AspNetCore.Authorization": "8.0.6"
+          "Microsoft.AspNetCore.Authorization": "8.0.23"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.624.26909"
+            "fileVersion": "8.0.2325.60905"
           }
         }
       },
       "Microsoft.AspNetCore.Components.Authorization/8.0.6": {
         "dependencies": {
-          "Microsoft.AspNetCore.Authorization": "8.0.6",
-          "Microsoft.AspNetCore.Components": "8.0.6"
+          "Microsoft.AspNetCore.Authorization": "8.0.23",
+          "Microsoft.AspNetCore.Components": "8.0.23"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.Authorization.dll": {
@@ -239,34 +239,34 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Components.Forms/8.0.6": {
+      "Microsoft.AspNetCore.Components.Forms/8.0.23": {
         "dependencies": {
-          "Microsoft.AspNetCore.Components": "8.0.6"
+          "Microsoft.AspNetCore.Components": "8.0.23"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.Forms.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.624.26909"
+            "fileVersion": "8.0.2325.60905"
           }
         }
       },
-      "Microsoft.AspNetCore.Components.Web/8.0.6": {
+      "Microsoft.AspNetCore.Components.Web/8.0.23": {
         "dependencies": {
-          "Microsoft.AspNetCore.Components": "8.0.6",
-          "Microsoft.AspNetCore.Components.Forms": "8.0.6",
+          "Microsoft.AspNetCore.Components": "8.0.23",
+          "Microsoft.AspNetCore.Components.Forms": "8.0.23",
           "Microsoft.Extensions.DependencyInjection": "8.0.1",
-          "Microsoft.JSInterop": "8.0.6"
+          "Microsoft.JSInterop": "8.0.23"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.Web.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.624.26909"
+            "fileVersion": "8.0.2325.60905"
           }
         }
       },
       "Microsoft.AspNetCore.Components.WebAssembly/8.0.6": {
         "dependencies": {
-          "Microsoft.AspNetCore.Components.Web": "8.0.6",
+          "Microsoft.AspNetCore.Components.Web": "8.0.23",
           "Microsoft.Extensions.Configuration.Binder": "8.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.JSInterop.WebAssembly": "8.0.6"
@@ -281,7 +281,7 @@
       "Microsoft.AspNetCore.Components.WebAssembly.Authentication/8.0.6": {
         "dependencies": {
           "Microsoft.AspNetCore.Components.Authorization": "8.0.6",
-          "Microsoft.AspNetCore.Components.Web": "8.0.6"
+          "Microsoft.AspNetCore.Components.Web": "8.0.23"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.WebAssembly.Authentication.dll": {
@@ -304,7 +304,7 @@
       "Microsoft.AspNetCore.Http.Connections.Client/8.0.11": {
         "dependencies": {
           "Microsoft.AspNetCore.Http.Connections.Common": "8.0.11",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.2",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2"
         },
         "runtime": {
@@ -325,11 +325,11 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Metadata/8.0.6": {
+      "Microsoft.AspNetCore.Metadata/8.0.23": {
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Metadata.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.624.26909"
+            "fileVersion": "8.0.2325.60905"
           }
         }
       },
@@ -444,7 +444,7 @@
       "Microsoft.Extensions.Logging/8.0.1": {
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "8.0.1",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.2",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2"
         },
         "runtime": {
@@ -454,14 +454,14 @@
           }
         }
       },
-      "Microsoft.Extensions.Logging.Abstractions/8.0.2": {
+      "Microsoft.Extensions.Logging.Abstractions/8.0.3": {
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1325.6609"
           }
         }
       },
@@ -488,17 +488,17 @@
           }
         }
       },
-      "Microsoft.JSInterop/8.0.6": {
+      "Microsoft.JSInterop/8.0.23": {
         "runtime": {
           "lib/net8.0/Microsoft.JSInterop.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.624.26909"
+            "fileVersion": "8.0.2325.60905"
           }
         }
       },
       "Microsoft.JSInterop.WebAssembly/8.0.6": {
         "dependencies": {
-          "Microsoft.JSInterop": "8.0.6"
+          "Microsoft.JSInterop": "8.0.23"
         },
         "runtime": {
           "lib/net8.0/Microsoft.JSInterop.WebAssembly.dll": {
@@ -1096,6 +1096,7 @@
         "dependencies": {
           "Azure.Data.Tables": "12.9.0",
           "Microsoft.ApplicationInsights.AspNetCore": "2.22.0",
+          "Microsoft.AspNetCore.Components.Web": "8.0.23",
           "Microsoft.AspNetCore.SignalR.Client": "8.0.11"
         },
         "runtime": {
@@ -1233,19 +1234,19 @@
       "path": "microsoft.applicationinsights.windowsserver.telemetrychannel/2.22.0",
       "hashPath": "microsoft.applicationinsights.windowsserver.telemetrychannel.2.22.0.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Authorization/8.0.6": {
+    "Microsoft.AspNetCore.Authorization/8.0.23": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-H1CSbD7UeSPsrJSUpvbms6SqWMa5y8ch4Rw+gyHh2uztOEb20fTP2r0AUnStn1Q9WYghikiDO5wzkgV+n6KC2Q==",
-      "path": "microsoft.aspnetcore.authorization/8.0.6",
-      "hashPath": "microsoft.aspnetcore.authorization.8.0.6.nupkg.sha512"
+      "sha512": "sha512-U01NoHXo3BqNwrHictnqkfntNAYCRsovNF6g4knJu0kDztTJLYY7N+p75uK69cvnUeysFlDY2A/LQ0p/HBrn5w==",
+      "path": "microsoft.aspnetcore.authorization/8.0.23",
+      "hashPath": "microsoft.aspnetcore.authorization.8.0.23.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Components/8.0.6": {
+    "Microsoft.AspNetCore.Components/8.0.23": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Je2l+rd5i8gB+ZWsN5wBHOsnyAh81h6+a5vNq6rjfQhM2ZYxH+BVsmanCYa+F8BFy6rmd+ZL61SEiNaAyAOgtg==",
-      "path": "microsoft.aspnetcore.components/8.0.6",
-      "hashPath": "microsoft.aspnetcore.components.8.0.6.nupkg.sha512"
+      "sha512": "sha512-/aTnL/6+KFFenhdoaYc2K7iMyG+2cRFD6DFlbQzUQWseY2brQgHbRC0tlTOdjFEWUGoYPiJCv52NrRYsArKMDQ==",
+      "path": "microsoft.aspnetcore.components/8.0.23",
+      "hashPath": "microsoft.aspnetcore.components.8.0.23.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Components.Authorization/8.0.6": {
       "type": "package",
@@ -1254,19 +1255,19 @@
       "path": "microsoft.aspnetcore.components.authorization/8.0.6",
       "hashPath": "microsoft.aspnetcore.components.authorization.8.0.6.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Components.Forms/8.0.6": {
+    "Microsoft.AspNetCore.Components.Forms/8.0.23": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-49wIE1ns3ZGDU4NPMcKCSTC716IxujUeaynsUyflM5Qmb2WlF6M6m4pMcJ6UET1Ixmn027nZjMEc8J7pU4BLBg==",
-      "path": "microsoft.aspnetcore.components.forms/8.0.6",
-      "hashPath": "microsoft.aspnetcore.components.forms.8.0.6.nupkg.sha512"
+      "sha512": "sha512-e9Uj+2pzbVwMFDt6EQ8VOYXZ3e3MwyYkyfRH9RTZKhVGxhzMHI5AOAAWMu5wCBnOToD9dPu545H2N/1m7/UspQ==",
+      "path": "microsoft.aspnetcore.components.forms/8.0.23",
+      "hashPath": "microsoft.aspnetcore.components.forms.8.0.23.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Components.Web/8.0.6": {
+    "Microsoft.AspNetCore.Components.Web/8.0.23": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-xxYlTpcTEWsxaWUscDLN32mM32ysslLFtNQBS6wJOxaKJ9LCvusXDyBVEKL2DPbB8PZdereNvyrVr0deHkuOEw==",
-      "path": "microsoft.aspnetcore.components.web/8.0.6",
-      "hashPath": "microsoft.aspnetcore.components.web.8.0.6.nupkg.sha512"
+      "sha512": "sha512-PGnax6TgJr01HHTPoPQDpRLaJaF8+8gp5PiGWEDDTayfsR7mbQpySTzTB9K0jvhPoz9tGHe6C+IQWHhvnS9v2g==",
+      "path": "microsoft.aspnetcore.components.web/8.0.23",
+      "hashPath": "microsoft.aspnetcore.components.web.8.0.23.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Components.WebAssembly/8.0.6": {
       "type": "package",
@@ -1303,12 +1304,12 @@
       "path": "microsoft.aspnetcore.http.connections.common/8.0.11",
       "hashPath": "microsoft.aspnetcore.http.connections.common.8.0.11.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Metadata/8.0.6": {
+    "Microsoft.AspNetCore.Metadata/8.0.23": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-3e7S/kz1MGds8zDA8SfQiutqifyVcULs5P/8Bxpes0WIkJRMGkU/l+XlMllj9KrDfCGwHW8bgjRy/zxfoILgfg==",
-      "path": "microsoft.aspnetcore.metadata/8.0.6",
-      "hashPath": "microsoft.aspnetcore.metadata.8.0.6.nupkg.sha512"
+      "sha512": "sha512-fQ4Xe9LdshopDxYjV7LBOsEfJ8LxzxPYbsoSljqUHGYlJq8IHG98bTo8IjDKfGpSUmNLpSAXdOwwTvms7MX7qQ==",
+      "path": "microsoft.aspnetcore.metadata/8.0.23",
+      "hashPath": "microsoft.aspnetcore.metadata.8.0.23.nupkg.sha512"
     },
     "Microsoft.AspNetCore.SignalR.Client/8.0.11": {
       "type": "package",
@@ -1394,12 +1395,12 @@
       "path": "microsoft.extensions.logging/8.0.1",
       "hashPath": "microsoft.extensions.logging.8.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Logging.Abstractions/8.0.2": {
+    "Microsoft.Extensions.Logging.Abstractions/8.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-nroMDjS7hNBPtkZqVBbSiQaQjWRDxITI8Y7XnDs97rqG3EbzVTNLZQf7bIeUJcaHOV8bca47s1Uxq94+2oGdxA==",
-      "path": "microsoft.extensions.logging.abstractions/8.0.2",
-      "hashPath": "microsoft.extensions.logging.abstractions.8.0.2.nupkg.sha512"
+      "sha512": "sha512-dL0QGToTxggRLMYY4ZYX5AMwBb+byQBd/5dMiZE07Nv73o6I5Are3C7eQTh7K2+A4ct0PVISSr7TZANbiNb2yQ==",
+      "path": "microsoft.extensions.logging.abstractions/8.0.3",
+      "hashPath": "microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512"
     },
     "Microsoft.Extensions.Logging.ApplicationInsights/2.22.0": {
       "type": "package",
@@ -1415,12 +1416,12 @@
       "path": "microsoft.extensions.options/8.0.2",
       "hashPath": "microsoft.extensions.options.8.0.2.nupkg.sha512"
     },
-    "Microsoft.JSInterop/8.0.6": {
+    "Microsoft.JSInterop/8.0.23": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-E1djWS3d41fcd++7sGlbYhOHde5Pb0oBpOcNvUbn+1ga/yCvsjzUfbd/tDRg1qacNKS0iwKWYOIqTZxJnh99dQ==",
-      "path": "microsoft.jsinterop/8.0.6",
-      "hashPath": "microsoft.jsinterop.8.0.6.nupkg.sha512"
+      "sha512": "sha512-LDy/j0Ug6K2GvZuLhst1Kndd9gWi2p6MXnP1dNO4CIvQGQ7ESLvVnY4pg+TwLCNT5nosS+2yFNIq30jS+dvg5g==",
+      "path": "microsoft.jsinterop/8.0.23",
+      "hashPath": "microsoft.jsinterop.8.0.23.nupkg.sha512"
     },
     "Microsoft.JSInterop.WebAssembly/8.0.6": {
       "type": "package",

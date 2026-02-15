@@ -1,0 +1,555 @@
+/* Poker Table Design - Mesa de Poker Circular */
+
+:root {
+    --table-green: #0d5e3a;
+    --table-green-dark: #094428;
+    --table-felt: #1a7a4f;
+    --table-border: #8B4513;
+    --seat-bg: rgba(139, 69, 19, 0.8);
+    --player-active: #ffd700;
+    --player-inactive: rgba(255, 255, 255, 0.6);
+}
+
+/* Main Poker Table Container */
+.poker-table-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f1e 100%);
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* The Poker Table */
+.poker-table {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(15deg);
+    width: min(900px, 90vw);
+    height: min(600px, 60vh);
+    background: radial-gradient(ellipse at center, var(--table-felt) 0%, var(--table-green) 70%, var(--table-green-dark) 100%);
+    border-radius: 50%;
+    border: 20px solid var(--table-border);
+    box-shadow: 
+        0 0 0 5px #654321,
+        0 30px 60px rgba(0, 0, 0, 0.6),
+        inset 0 0 100px rgba(0, 0, 0, 0.3);
+    transform-style: preserve-3d;
+}
+
+/* Table felt texture effect */
+.poker-table::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.02) 2px,
+            rgba(255, 255, 255, 0.02) 4px
+        );
+    pointer-events: none;
+}
+
+/* Inner table line decoration */
+.poker-table::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 40%;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+}
+
+/* Player Seats - Positioned around the table */
+.player-seat {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+/* Seat positions for different player counts */
+/* 2 Players */
+.player-seat[data-position="bottom"][data-total="2"] {
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.player-seat[data-position="top"][data-total="2"] {
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 3 Players */
+.player-seat[data-position="bottom"][data-total="3"] {
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.player-seat[data-position="left"][data-total="3"] {
+    top: 50%;
+    left: -100px;
+    transform: translateY(-50%);
+}
+
+.player-seat[data-position="right"][data-total="3"] {
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+}
+
+/* 4+ Players */
+.player-seat[data-position="bottom"][data-total="4"] {
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.player-seat[data-position="top"][data-total="4"] {
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.player-seat[data-position="left"][data-total="4"] {
+    top: 50%;
+    left: -100px;
+    transform: translateY(-50%);
+}
+
+.player-seat[data-position="right"][data-total="4"] {
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+}
+
+/* Player Info Card */
+.player-info {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(20, 20, 20, 0.9) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 12px 20px;
+    min-width: 150px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.player-info.active {
+    border-color: var(--player-active);
+    box-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 8px 16px rgba(0, 0, 0, 0.4);
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(255, 215, 0, 0.6),
+            0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+    50% {
+        box-shadow: 
+            0 0 30px rgba(255, 215, 0, 0.8),
+            0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.player-name {
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.player-info.active .player-name {
+    color: var(--player-active);
+}
+
+.player-status {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.player-status span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Player's Card on Table */
+.player-card-on-table {
+    width: 154px;
+    height: 220px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 0 3px rgba(255, 255, 255, 0.1);
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.player-card-on-table:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.6),
+        0 0 0 3px rgba(255, 215, 0, 0.5);
+}
+
+.player-card-on-table.active {
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 0 3px var(--player-active),
+        0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+/* Card content */
+.card-content {
+    padding: 15px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-player-name {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.card-stat-highlight {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.card-stat-highlight .stat-label {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    display: block;
+}
+
+.card-stat-highlight .stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: block;
+}
+
+.card-all-stats {
+    font-size: 0.7rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Hidden card (face down) */
+.player-card-on-table.hidden {
+    background-image: url('/images/cartas.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.player-card-on-table.hidden .card-content {
+    display: none;
+}
+
+/* Center deck on table */
+.table-center-deck {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* Deck counter on table */
+.table-deck-counter {
+    position: absolute;
+    top: 25%;
+    left: -90px;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Current phase indicator */
+.phase-indicator {
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+/* Player color borders for phase indicator */
+.phase-indicator.player-color-0 {
+    border-color: #00D9FF;
+    box-shadow: 0 4px 12px rgba(0, 217, 255, 0.4), 0 0 20px rgba(255, 140, 0, 0.6);
+}
+
+.phase-indicator.player-color-1 {
+    border-color: #FF3D71;
+    box-shadow: 0 4px 12px rgba(255, 61, 113, 0.4), 0 0 20px rgba(255, 140, 0, 0.6);
+}
+
+.phase-indicator.player-color-2 {
+    border-color: #00E676;
+    box-shadow: 0 4px 12px rgba(0, 230, 118, 0.4), 0 0 20px rgba(255, 140, 0, 0.6);
+}
+
+.phase-indicator.player-color-3 {
+    border-color: #FFD600;
+    box-shadow: 0 4px 12px rgba(255, 214, 0, 0.4), 0 0 20px rgba(255, 140, 0, 0.6);
+}
+
+/* Orange glow animation for active turn */
+@keyframes orange-glow {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(255, 140, 0, 0.4), 0 0 20px rgba(255, 140, 0, 0.6);
+    }
+    50% {
+        box-shadow: 0 4px 12px rgba(255, 140, 0, 0.6), 0 0 30px rgba(255, 140, 0, 0.8);
+    }
+}
+
+.phase-indicator.player-color-0,
+.phase-indicator.player-color-1,
+.phase-indicator.player-color-2,
+.phase-indicator.player-color-3 {
+    animation: orange-glow 2s ease-in-out infinite;
+}
+
+/* Action buttons area */
+.player-actions {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 1001;
+}
+
+.player-actions .btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.player-actions .btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.player-actions .btn-warning {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    border-color: #d68910;
+}
+
+.player-actions .btn-success {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    border-color: #1e8449;
+}
+
+.player-actions .btn-danger {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    border-color: #a93226;
+}
+
+/* Bonus card choice interface */
+.bonus-card-choice {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, rgba(30, 60, 90, 0.95) 0%, rgba(10, 30, 50, 0.95) 100%);
+    padding: 30px;
+    border-radius: 20px;
+    border: 3px solid rgba(255, 215, 0, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    z-index: 1001;
+    max-width: 90vw;
+    backdrop-filter: blur(10px);
+}
+
+.card-choice-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.card-choice-option .btn {
+    min-width: 200px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.card-choice-option .btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card-choice-option .btn-primary {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    border: 2px solid #2471a3;
+}
+
+.card-choice-option .btn-warning {
+    background: linear-gradient(135deg, #FF8C00 0%, #FF6347 100%);
+    border: 2px solid #e67300;
+}
+
+/* Changes counter */
+.changes-indicator {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.changes-counter {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.change-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.change-dot.used {
+    background: #e74c3c;
+}
+
+.change-dot.available {
+    background: #27ae60;
+    box-shadow: 0 0 10px rgba(39, 174, 96, 0.6);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .poker-table {
+        width: 95vw;
+        height: 50vh;
+    }
+    
+    .player-card-on-table {
+        width: 110px;
+        height: 160px;
+    }
+    
+    .player-info {
+        min-width: 120px;
+        padding: 8px 15px;
+    }
+    
+    .player-seat[data-position="left"],
+    .player-seat[data-position="right"] {
+        transform: translateY(-50%) scale(0.8);
+    }
+}
+
+/* Animation for card dealing to table positions */
+@keyframes deal-to-table-bottom {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5) rotateY(180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -200%) scale(0.8) rotateY(90deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes deal-to-table-top {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5) rotateY(180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, 100%) scale(0.8) rotateY(90deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) rotateY(180deg) scale(1);
+        opacity: 1;
+    }
+}
+
+.card-dealt {
+    animation: deal-to-table-bottom 0.8s ease-out forwards;
+}

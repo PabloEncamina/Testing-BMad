@@ -228,7 +228,28 @@
     <value>Active Stat</value>
   </data>
   <data name="StealCard" xml:space="preserve">
-    <value>Steal Card</value>
+    <value>Steal Card from Next Player</value>
+  </data>
+  <data name="KeepMyCard" xml:space="preserve">
+    <value>Keep My Card</value>
+  </data>
+  <data name="StealChoice" xml:space="preserve">
+    <value>Steal Decision</value>
+  </data>
+  <data name="StealChoiceDescription" xml:space="preserve">
+    <value>You can steal the next player's card or keep your current card</value>
+  </data>
+  <data name="KeepMyCardTooltip" xml:space="preserve">
+    <value>Keep your current card and pass to the next player</value>
+  </data>
+  <data name="LastPlayerNoSteal" xml:space="preserve">
+    <value>Last Player</value>
+  </data>
+  <data name="LastPlayerNoStealDescription" xml:space="preserve">
+    <value>You are last in turn order. There are no players after you to steal from</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continue</value>
   </data>
   <data name="StealConfirmTitle" xml:space="preserve">
     <value>Confirm Steal</value>
@@ -248,11 +269,20 @@
   <data name="DrawFinalCard" xml:space="preserve">
     <value>Draw Final Card</value>
   </data>
+  <data name="KeepCurrentCard" xml:space="preserve">
+    <value>Keep Current Card</value>
+  </data>
+  <data name="FinalDrawChoice" xml:space="preserve">
+    <value>Final Choice</value>
+  </data>
+  <data name="FinalDrawChoiceDescription" xml:space="preserve">
+    <value>You can draw an additional card to add its stats, or keep your current card</value>
+  </data>
   <data name="FinalCardDrawn" xml:space="preserve">
     <value>Final Card Drawn</value>
   </data>
   <data name="WaitingForFinalDraw" xml:space="preserve">
-    <value>Waiting for {0} to draw final card...</value>
+    <value>Waiting for {0} to decide on final card...</value>
   </data>
   <data name="GameCompleted" xml:space="preserve">
     <value>Game Completed!</value>

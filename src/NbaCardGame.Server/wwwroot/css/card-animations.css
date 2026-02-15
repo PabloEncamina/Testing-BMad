@@ -1,0 +1,470 @@
+/* Card Dealing Animations - 3D Realistic Physics */
+
+:root {
+    --card-width: 180px;
+    --card-height: 260px;
+    --deck-perspective: 1200px;
+    --animation-duration: 0.8s;
+    --physics-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 3D Scene Container */
+.card-game-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    perspective: var(--deck-perspective);
+    perspective-origin: center center;
+    pointer-events: none; /* Allow clicks to pass through to content below */
+    z-index: 99; /* Below deck but above content */
+}
+
+/* Deck Container - Center of table */
+.card-deck-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    transform-style: preserve-3d;
+    pointer-events: auto; /* Enable interaction with deck */
+}
+
+/* Card Deck Stack */
+.card-deck {
+    position: relative;
+    width: var(--card-width);
+    height: var(--card-height);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.card-deck:hover {
+    transform: translateY(-10px) rotateX(5deg);
+}
+
+/* Individual cards in deck (stacked effect) */
+.deck-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/cartas.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        0 8px 24px rgba(0, 0, 0, 0.15);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Stacked cards effect - each slightly offset */
+.deck-card:nth-child(1) { transform: translateZ(0px); }
+.deck-card:nth-child(2) { transform: translateZ(-2px) translateY(1px); }
+.deck-card:nth-child(3) { transform: translateZ(-4px) translateY(2px); }
+.deck-card:nth-child(4) { transform: translateZ(-6px) translateY(3px); }
+.deck-card:nth-child(5) { transform: translateZ(-8px) translateY(4px); }
+
+/* Card counter badge on deck */
+.deck-counter {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+    z-index: 10;
+    animation: pulse-counter 2s ease-in-out infinite;
+}
+
+@keyframes pulse-counter {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Card being dealt - flying animation */
+.card-dealing {
+    position: fixed;
+    width: var(--card-width);
+    height: var(--card-height);
+    background-image: url('/images/cartas.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 20px 50px rgba(0, 0, 0, 0.2);
+    transform-style: preserve-3d;
+    pointer-events: none;
+    z-index: 200;
+}
+
+/* Dealing animation to player 1 (top) */
+@keyframes deal-to-top {
+    0% {
+        top: 75%;
+        left: 0%;
+        transform: translate(-50%, -50%) rotateY(0deg) rotateX(0deg) scale(1);
+        opacity: 1;
+    }
+    30% {
+        top: 50%;
+        left: 25%;
+        transform: translate(-50%, -50%) rotateY(180deg) rotateX(20deg) scale(1.1);
+    }
+    60% {
+        top: 15%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotateY(360deg) rotateX(40deg) scale(0.9);
+    }
+    100% {
+        top: 10%;
+        left: 50%;
+        transform: translate(-50%, 0) rotateY(360deg) rotateX(0deg) scale(0.8);
+        opacity: 1;
+    }
+}
+
+/* Dealing animation to player 2 (right) */
+@keyframes deal-to-right {
+    0% {
+        top: 75%;
+        left: 0%;
+        transform: translate(-50%, -50%) rotateY(0deg) rotateZ(0deg) scale(1);
+        opacity: 1;
+    }
+    30% {
+        top: 65%;
+        left: 40%;
+        transform: translate(-50%, -50%) rotateY(180deg) rotateZ(-15deg) scale(1.1);
+    }
+    60% {
+        top: 50%;
+        left: 80%;
+        transform: translate(-50%, -50%) rotateY(360deg) rotateZ(-30deg) scale(0.9);
+    }
+    100% {
+        top: 50%;
+        left: 85%;
+        transform: translate(-100%, -50%) rotateY(360deg) rotateZ(0deg) scale(0.8);
+        opacity: 1;
+    }
+}
+
+/* Dealing animation to player 3 (bottom) */
+@keyframes deal-to-bottom {
+    0% {
+        top: 75%;
+        left: 0%;
+        transform: translate(-50%, -50%) rotateY(0deg) rotateX(0deg) scale(1);
+        opacity: 1;
+    }
+    30% {
+        top: 80%;
+        left: 25%;
+        transform: translate(-50%, -50%) rotateY(180deg) rotateX(-20deg) scale(1.1);
+    }
+    60% {
+        top: 85%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotateY(360deg) rotateX(-40deg) scale(0.9);
+    }
+    100% {
+        top: 90%;
+        left: 50%;
+        transform: translate(-50%, -100%) rotateY(360deg) rotateX(0deg) scale(0.8);
+        opacity: 1;
+    }
+}
+
+/* Dealing animation to player 4 (left) */
+@keyframes deal-to-left {
+    0% {
+        top: 75%;
+        left: 0%;
+        transform: translate(-50%, -50%) rotateY(0deg) rotateZ(0deg) scale(1);
+        opacity: 1;
+    }
+    30% {
+        top: 65%;
+        left: 10%;
+        transform: translate(-50%, -50%) rotateY(180deg) rotateZ(15deg) scale(1.1);
+    }
+    60% {
+        top: 50%;
+        left: 20%;
+        transform: translate(-50%, -50%) rotateY(360deg) rotateZ(30deg) scale(0.9);
+    }
+    100% {
+        top: 50%;
+        left: 15%;
+        transform: translate(0, -50%) rotateY(360deg) rotateZ(0deg) scale(0.8);
+        opacity: 1;
+    }
+}
+
+/* Apply dealing animations based on position */
+.card-dealing[data-position="top"] {
+    animation: deal-to-top var(--animation-duration) var(--physics-easing) forwards;
+}
+
+.card-dealing[data-position="right"] {
+    animation: deal-to-right var(--animation-duration) var(--physics-easing) forwards;
+}
+
+.card-dealing[data-position="bottom"] {
+    animation: deal-to-bottom var(--animation-duration) var(--physics-easing) forwards;
+}
+
+.card-dealing[data-position="left"] {
+    animation: deal-to-left var(--animation-duration) var(--physics-easing) forwards;
+}
+
+/* Card flip animation (for card changes) */
+@keyframes card-flip-3d {
+    0% {
+        transform: rotateY(0deg) scale(1);
+    }
+    50% {
+        transform: rotateY(90deg) scale(1.1);
+    }
+    100% {
+        transform: rotateY(180deg) scale(1);
+    }
+}
+
+.card-flipping-3d {
+    animation: card-flip-3d 0.6s var(--physics-easing);
+    transform-style: preserve-3d;
+}
+
+/* Shuffle animation for deck */
+@keyframes shuffle-deck {
+    0%, 100% {
+        transform: translateZ(0) rotateZ(0deg);
+    }
+    25% {
+        transform: translateZ(20px) rotateZ(-5deg);
+    }
+    50% {
+        transform: translateZ(40px) rotateZ(5deg);
+    }
+    75% {
+        transform: translateZ(20px) rotateZ(-3deg);
+    }
+}
+
+.card-deck.shuffling .deck-card {
+    animation: shuffle-deck 0.8s ease-in-out;
+}
+
+.card-deck.shuffling .deck-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card-deck.shuffling .deck-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.card-deck.shuffling .deck-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.card-deck.shuffling .deck-card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+/* Initial game start animation - cards materialize */
+@keyframes materialize-deck {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5) rotateY(180deg) translateZ(-200px);
+    }
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1) rotateY(360deg) translateZ(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotateY(360deg) translateZ(0);
+    }
+}
+
+.card-deck.materializing {
+    animation: materialize-deck 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Player card zones */
+.player-card-zone {
+    position: fixed;
+    width: calc(var(--card-width) * 0.8);
+    height: calc(var(--card-height) * 0.8);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    z-index: 50;
+}
+
+.player-card-zone.active {
+    border-color: rgba(102, 126, 234, 0.8);
+    background: rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+}
+
+.player-card-zone[data-position="top"] {
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
+
+.player-card-zone[data-position="right"] {
+    top: 50%;
+    right: 15%;
+    transform: translate(0, -50%);
+}
+
+.player-card-zone[data-position="bottom"] {
+    bottom: 10%;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
+
+.player-card-zone[data-position="left"] {
+    top: 50%;
+    left: 15%;
+    transform: translate(0, -50%);
+}
+
+/* Card draw effect - zoom from deck */
+@keyframes draw-card-zoom {
+    0% {
+        transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.5) rotateY(180deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotateY(360deg);
+        opacity: 1;
+    }
+}
+
+.card-drawing {
+    animation: draw-card-zoom 0.5s ease-out;
+}
+
+/* Particle effects for card dealing */
+.card-particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.8), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 150;
+    animation: particle-trail 0.6s ease-out forwards;
+}
+
+@keyframes particle-trail {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(20px);
+    }
+}
+
+/* Glow effect on active deck */
+.card-deck.active {
+    filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.6));
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    :root {
+        --card-width: 120px;
+        --card-height: 180px;
+    }
+    
+    .deck-counter {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+/* Game phase indicators */
+.phase-indicator {
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    z-index: 300;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: phase-appear 0.5s ease-out;
+}
+
+@keyframes phase-appear {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Steal animation - card swap */
+@keyframes steal-swap {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-30px) translateY(-50px) rotate(-15deg);
+    }
+    75% {
+        transform: translateX(30px) translateY(-50px) rotate(15deg);
+    }
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+}
+
+.card-stealing {
+    animation: steal-swap 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Victory animation */
+@keyframes victory-float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+.card-victory {
+    animation: victory-float 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px gold);
+}

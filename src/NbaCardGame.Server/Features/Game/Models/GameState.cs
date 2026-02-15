@@ -6,7 +6,8 @@ public enum GamePhase
 {
     CardChanges,    // Phase 1: Draw and change cards
     Steal,          // Phase 2: Steal opportunity
-    FinalDraw       // Phase 3: Add final card
+    FinalDraw,       // Phase 3: Add final card
+    EndGame       // Game over
 }
 
 public class PlayerState
@@ -17,6 +18,7 @@ public class PlayerState
     public bool IsReady { get; set; } = false;
     public bool IsActive { get; set; } = true; // false if eliminated
     public int TurnOrder { get; set; }
+    public NbaCard? BonusCardDrawn { get; set; } // Carta temporal para que el jugador final elija
     
     public double CalculateTotalStat(string statCategory) => statCategory switch
     {

@@ -1,0 +1,121 @@
+@* Card Dealing Animation Component - Handles flying cards with physics *@
+@implements IDisposable
+
+@if (isDealing && dealingCards.Any())
+{
+    @foreach (var card in dealingCards)
+    {
+        <div class="card-dealing" 
+             data-position="@card.Position"
+             style="animation-delay: @(card.DelayMs)ms;">
+        </div>
+        
+        @* Particle trail effect *@
+        @if (ShowParticles)
+        {
+            @for (int i = 0; i < 5; i++)
+            {
+                <div class="card-particle" 
+                     style="left: 0%; top: 75%; animation-delay: @(card.DelayMs + i * 50)ms;">
+                </div>
+            }
+        }
+    }
+}
+
+@code {
+    [Parameter]
+    public bool ShowParticles { get; set; } = true;
+    
+    [Parameter]
+    public EventCallback OnDealingComplete { get; set; }
+    
+    private bool isDealing = false;
+    private List<DealingCard> dealingCards = new();
+    private System.Threading.Timer? dealTimer;
+    
+    private class DealingCard
+    {
+        public string Position { get; set; } = "bottom";
+        public int DelayMs { get; set; }
+    }
+    
+    public async Task StartDealingAnimation(List<string> playerPositions, int numberOfCards = 1)
+    {
+        isDealing = true;
+        dealingCards.Clear();
+        
+        // Create dealing cards with staggered delays
+        for (int round = 0; round < numberOfCards; round++)
+        {
+            for (int i = 0; i < playerPositions.Count; i++)
+            {
+                dealingCards.Add(new DealingCard
+                {
+                    Position = playerPositions[i],
+                    DelayMs = (round * playerPositions.Count + i) * 300 // 300ms between each card
+                });
+            }
+        }
+        
+        await InvokeAsync(StateHasChanged);
+        
+        // Calculate total animation time
+        int totalDuration = (numberOfCards * playerPositions.Count * 300) + 800; // 800ms for last card animation
+        
+        // Schedule completion callback
+        dealTimer = new System.Threading.Timer(_ =>
+        {
+            _ = InvokeAsync(async () =>
+            {
+                isDealing = false;
+                dealingCards.Clear();
+                StateHasChanged();
+                
+                if (OnDealingComplete.HasDelegate)
+                {
+                    await OnDealingComplete.InvokeAsync();
+                }
+                
+                dealTimer?.Dispose();
+            });
+        }, null, totalDuration, Timeout.Infinite);
+    }
+    
+    public async Task DealSingleCard(string targetPosition)
+    {
+        isDealing = true;
+        dealingCards.Clear();
+        
+        dealingCards.Add(new DealingCard
+        {
+            Position = targetPosition,
+            DelayMs = 0
+        });
+        
+        await InvokeAsync(StateHasChanged);
+        
+        // Single card animation duration
+        dealTimer = new System.Threading.Timer(_ =>
+        {
+            _ = InvokeAsync(async () =>
+            {
+                isDealing = false;
+                dealingCards.Clear();
+                StateHasChanged();
+                
+                if (OnDealingComplete.HasDelegate)
+                {
+                    await OnDealingComplete.InvokeAsync();
+                }
+                
+                dealTimer?.Dispose();
+            });
+        }, null, 800, Timeout.Infinite);
+    }
+    
+    public void Dispose()
+    {
+        dealTimer?.Dispose();
+    }
+}

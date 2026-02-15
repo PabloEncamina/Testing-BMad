@@ -17,7 +17,11 @@ public interface IGameService
     Task<GameState> ChangeCardAsync(string roomCode, string playerName);
     Task<GameState> KeepCardAsync(string roomCode, string playerName);
     Task<GameState> StealCardAsync(string roomCode, string playerName);
+    Task<GameState> SkipStealAsync(string roomCode, string playerName);
     Task<GameState> FinalDrawCardAsync(string roomCode, string playerName);
+    Task<GameState> SkipFinalDrawAsync(string roomCode, string playerName);
+    Task<GameState> KeepBonusCardAsync(string roomCode, string playerName);
+    Task<GameState> KeepOriginalCardAsync(string roomCode, string playerName);
     Task<GameState> AdvancePhaseAsync(string roomCode);
 }
 
@@ -238,6 +242,11 @@ public class GameService : IGameService
             {
                 // Transition to Steal phase
                 gameState.AdvancePhase();
+                // Reset IsReady for Steal phase
+                foreach (var p in gameState.Players)
+                {
+                    p.IsReady = false;
+                }
                 _logger.LogInformation("All players ready, advancing to {Phase} in {RoomCode}", 
                     gameState.CurrentPhase, roomCode);
             }
@@ -316,19 +325,28 @@ public class GameService : IGameService
             // Advance to next player
             gameState.AdvanceToNextPlayer();
 
-            // Check if all players are ready (completed their steal turn)
-            var allReady = gameState.Players.All(p => p.IsReady);
-            if (allReady)
+            // Check if all players EXCEPT the last one completed their steal action
+            // The last player (highest TurnOrder) doesn't participate in Steal phase
+            var lastPlayer = gameState.Players.OrderByDescending(p => p.TurnOrder).First();
+            var playersExceptLast = gameState.Players.Where(p => p.TurnOrder != lastPlayer.TurnOrder).ToList();
+            var allReadyExceptLast = playersExceptLast.All(p => p.IsReady);
+            
+            if (allReadyExceptLast)
             {
                 // Transition to FinalDraw phase
                 gameState.AdvancePhase();
+                
+                // Set current player to the last player (highest TurnOrder) for FinalDraw phase
+                var lastPlayerIndex = gameState.Players.IndexOf(lastPlayer);
+                gameState.CurrentPlayerIndex = lastPlayerIndex;
+                
                 // Reset IsReady for next phase
                 foreach (var p in gameState.Players)
                 {
                     p.IsReady = false;
                 }
-                _logger.LogInformation("All players completed steal phase, advancing to {Phase} in {RoomCode}", 
-                    gameState.CurrentPhase, roomCode);
+                _logger.LogInformation("All players (except last) completed steal phase, advancing to {Phase} in {RoomCode}. Current player set to {LastPlayer}", 
+                    gameState.CurrentPhase, roomCode, lastPlayer.Name);
             }
             
             await SaveGameStateAsync(gameState);
@@ -351,6 +369,77 @@ public class GameService : IGameService
         {
             _logger.LogError(ex, "Unexpected error in StealCardAsync for {PlayerName} in {RoomCode}", playerName, roomCode);
             throw new InvalidOperationException("An error occurred while stealing card", ex);
+        }
+    }
+
+    public async Task<GameState> SkipStealAsync(string roomCode, string playerName)
+    {
+        try
+        {
+            var gameState = await GetGameStateAsync(roomCode);
+            if (gameState == null) throw new InvalidOperationException($"Game not found for room {roomCode}");
+
+            // Validate phase
+            if (gameState.CurrentPhase != GamePhase.Steal)
+                throw new InvalidOperationException("Skip steal action is only allowed in Phase 2 (Steal phase)");
+
+            var player = gameState.Players.FirstOrDefault(p => p.Name == playerName);
+            if (player == null) throw new InvalidOperationException($"Player {playerName} not found");
+
+            // Validate it's player's turn
+            var currentPlayer = gameState.CurrentPlayer;
+            if (currentPlayer?.Name != playerName)
+                throw new InvalidOperationException("It's not your turn");
+
+            // Mark as ready (chose not to steal)
+            player.IsReady = true;
+
+            // Advance to next player
+            gameState.AdvanceToNextPlayer();
+
+            // Check if all players EXCEPT the last one are ready (completed their steal turn)
+            // The last player (highest TurnOrder) doesn't participate in Steal phase
+            var lastPlayer = gameState.Players.OrderByDescending(p => p.TurnOrder).First();
+            var playersExceptLast = gameState.Players.Where(p => p.TurnOrder != lastPlayer.TurnOrder).ToList();
+            var allReadyExceptLast = playersExceptLast.All(p => p.IsReady);
+            
+            if (allReadyExceptLast)
+            {
+                // Transition to FinalDraw phase
+                gameState.AdvancePhase();
+                
+                // Set current player to the last player (highest TurnOrder) for FinalDraw phase
+                var lastPlayerIndex = gameState.Players.IndexOf(lastPlayer);
+                gameState.CurrentPlayerIndex = lastPlayerIndex;
+                
+                // Reset IsReady for next phase
+                foreach (var p in gameState.Players)
+                {
+                    p.IsReady = false;
+                }
+                _logger.LogInformation("All players (except last) completed steal phase, advancing to {Phase} in {RoomCode}. Current player set to {LastPlayer}", 
+                    gameState.CurrentPhase, roomCode, lastPlayer.Name);
+            }
+            
+            await SaveGameStateAsync(gameState);
+            _logger.LogInformation("Player {PlayerName} skipped steal in room {RoomCode}", playerName, roomCode);
+            
+            return gameState;
+        }
+        catch (InvalidOperationException ex)
+        {
+            _logger.LogWarning(ex, "Skip steal failed for {PlayerName} in {RoomCode}", playerName, roomCode);
+            throw;
+        }
+        catch (Azure.RequestFailedException)
+        {
+            // Let Azure exceptions propagate for retry logic
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Unexpected error in SkipStealAsync for {PlayerName} in {RoomCode}", playerName, roomCode);
+            throw new InvalidOperationException("An error occurred while skipping steal", ex);
         }
     }
 
@@ -378,7 +467,7 @@ public class GameService : IGameService
                 // Notify via SignalR
                 if (_hubContext != null)
                 {
-                    await _hubContext.Clients.Group($"Room_{gameState.RoomCode}_All").SendAsync("ReceiveGameStateUpdate", gameState);
+                    await _hubContext.Clients.Group($"Room_{gameState.RoomCode}_All").SendAsync("GameStateUpdated", gameState);
                 }
                 
                 return; // Success, exit
@@ -407,8 +496,11 @@ public class GameService : IGameService
     public async Task<GameState> FinalDrawCardAsync(string roomCode, string playerName)
     {
         // Retrieve current GameState
-        var entity = await _tableStorageClient.GetEntityAsync<GameStateEntity>(GameStatesTable, roomCode, roomCode);
-        var gameState = entity.ToGameState();
+        var gameState = await GetGameStateAsync(roomCode);
+        if (gameState == null)
+        {
+            throw new InvalidOperationException($"Game not found for room {roomCode}");
+        }
         
         // Validate phase
         if (gameState.CurrentPhase != GamePhase.FinalDraw)
@@ -422,44 +514,192 @@ public class GameService : IGameService
         {
             throw new InvalidOperationException("Only the last player in turn order can draw the final card");
         }
-        
-        // Validate that player hasn't already drawn
-        if (lastPlayer.Cards.Count > 1)
-        {
-            throw new InvalidOperationException("Final card has already been drawn");
-        }
-        
+     
         // Validate deck has cards
         if (gameState.DeckRemaining.Count == 0)
         {
             throw new InvalidOperationException("No cards remaining in deck");
         }
         
+        // Validate player hasn't already drawn the bonus card
+        if (lastPlayer.BonusCardDrawn != null)
+        {
+            throw new InvalidOperationException("Bonus card has already been drawn");
+        }
+        
         try
         {
-            // Draw a new card from deck
-            var newCard = _cardDeckService.DrawCard(gameState.DeckRemaining);
+            // Draw a new card from deck and store it as bonus card
+            var bonusCard = _cardDeckService.DrawCard(gameState.DeckRemaining);
+            lastPlayer.BonusCardDrawn = bonusCard;
             
-            // Add the bonus card to the player's cards list
-            lastPlayer.Cards.Add(newCard);
-            
-            // Mark player as ready (final action complete)
-            lastPlayer.IsReady = true;
-            
-            // Calculate final results (winner and eliminated player)
-            gameState = _gameEngine.CalculateFinalResults(gameState);
+            // Do NOT mark player as ready yet - they need to choose which card to keep
+            // Do NOT calculate final results yet - waiting for player's choice
             
             // Persist updated game state
             await SaveGameStateAsync(gameState);
             
-            _logger.LogInformation("Player {PlayerName} drew final bonus card: {CardName} in room {RoomCode}. Winner: {Winner}, Eliminated: {Eliminated}", 
-                playerName, newCard.Name, roomCode, gameState.WinnerName, gameState.EliminatedPlayerName);
+            _logger.LogInformation("Player {PlayerName} drew bonus card: {CardName} in room {RoomCode}. Awaiting choice.", 
+                playerName, bonusCard.Name, roomCode);
             
             return gameState;
         }
         catch (Azure.RequestFailedException ex)
         {
             _logger.LogError(ex, "Azure error during final draw for player {PlayerName} in room {RoomCode}", 
+                playerName, roomCode);
+            throw;
+        }
+    }
+
+    public async Task<GameState> SkipFinalDrawAsync(string roomCode, string playerName)
+    {
+        // Retrieve current GameState
+        var gameState = await GetGameStateAsync(roomCode);
+        if (gameState == null)
+        {
+            throw new InvalidOperationException($"Game not found for room {roomCode}");
+        }
+        
+        // Validate phase
+        if (gameState.CurrentPhase != GamePhase.FinalDraw)
+        {
+            throw new InvalidOperationException("Skip final draw is only allowed in Phase 3 (Final Draw)");
+        }
+        
+        // Validate that player is the last player in turn order
+        var lastPlayer = gameState.Players.OrderByDescending(p => p.TurnOrder).FirstOrDefault();
+        if (lastPlayer?.Name != playerName)
+        {
+            throw new InvalidOperationException("Only the last player in turn order can skip the final draw");
+        }
+        
+        // Validate player hasn't already drawn a bonus card
+        if (lastPlayer.BonusCardDrawn != null)
+        {
+            throw new InvalidOperationException("Cannot skip - bonus card has already been drawn. Choose which card to keep.");
+        }
+        
+        try
+        {
+            // Mark player as ready (decided to keep current card)
+            lastPlayer.IsReady = true;
+            
+            // Calculate final results with current card (no bonus)
+            gameState = _gameEngine.CalculateFinalResults(gameState);
+            
+            // Persist updated game state
+            await SaveGameStateAsync(gameState);
+            
+            _logger.LogInformation("Player {PlayerName} skipped final draw and kept current card in room {RoomCode}. Winner: {Winner}, Eliminated: {Eliminated}", 
+                playerName, roomCode, gameState.WinnerName, gameState.EliminatedPlayerName);
+            
+            return gameState;
+        }
+        catch (Azure.RequestFailedException ex)
+        {
+            _logger.LogError(ex, "Azure error during skip final draw for player {PlayerName} in room {RoomCode}", 
+                playerName, roomCode);
+            throw;
+        }
+    }
+
+    public async Task<GameState> KeepBonusCardAsync(string roomCode, string playerName)
+    {
+        var gameState = await GetGameStateAsync(roomCode);
+        if (gameState == null)
+        {
+            throw new InvalidOperationException($"Game not found for room {roomCode}");
+        }
+        
+        if (gameState.CurrentPhase != GamePhase.FinalDraw)
+        {
+            throw new InvalidOperationException("This action is only allowed in Phase 3 (Final Draw)");
+        }
+        
+        var lastPlayer = gameState.Players.OrderByDescending(p => p.TurnOrder).FirstOrDefault();
+        if (lastPlayer?.Name != playerName)
+        {
+            throw new InvalidOperationException("Only the last player can choose which card to keep");
+        }
+        
+        if (lastPlayer.BonusCardDrawn == null)
+        {
+            throw new InvalidOperationException("No bonus card has been drawn");
+        }
+        
+        try
+        {
+            // Replace current card with bonus card
+            lastPlayer.Cards[0] = lastPlayer.BonusCardDrawn;
+            lastPlayer.BonusCardDrawn = null;
+            
+            // Mark player as ready
+            lastPlayer.IsReady = true;
+            
+            // Calculate final results
+            gameState = _gameEngine.CalculateFinalResults(gameState);
+            
+            await SaveGameStateAsync(gameState);
+            
+            _logger.LogInformation("Player {PlayerName} kept bonus card in room {RoomCode}. Winner: {Winner}, Eliminated: {Eliminated}", 
+                playerName, roomCode, gameState.WinnerName, gameState.EliminatedPlayerName);
+            
+            return gameState;
+        }
+        catch (Azure.RequestFailedException ex)
+        {
+            _logger.LogError(ex, "Azure error during keep bonus card for player {PlayerName} in room {RoomCode}", 
+                playerName, roomCode);
+            throw;
+        }
+    }
+
+    public async Task<GameState> KeepOriginalCardAsync(string roomCode, string playerName)
+    {
+        var gameState = await GetGameStateAsync(roomCode);
+        if (gameState == null)
+        {
+            throw new InvalidOperationException($"Game not found for room {roomCode}");
+        }
+        
+        if (gameState.CurrentPhase != GamePhase.FinalDraw)
+        {
+            throw new InvalidOperationException("This action is only allowed in Phase 3 (Final Draw)");
+        }
+        
+        var lastPlayer = gameState.Players.OrderByDescending(p => p.TurnOrder).FirstOrDefault();
+        if (lastPlayer?.Name != playerName)
+        {
+            throw new InvalidOperationException("Only the last player can choose which card to keep");
+        }
+        
+        if (lastPlayer.BonusCardDrawn == null)
+        {
+            throw new InvalidOperationException("No bonus card has been drawn");
+        }
+        
+        try
+        {
+            // Discard bonus card, keep original
+            lastPlayer.BonusCardDrawn = null;
+            
+            // Mark player as ready
+            lastPlayer.IsReady = true;
+            
+            // Calculate final results
+            gameState = _gameEngine.CalculateFinalResults(gameState);
+            
+            await SaveGameStateAsync(gameState);
+            
+            _logger.LogInformation("Player {PlayerName} kept original card in room {RoomCode}. Winner: {Winner}, Eliminated: {Eliminated}", 
+                playerName, roomCode, gameState.WinnerName, gameState.EliminatedPlayerName);
+            
+            return gameState;
+        }
+        catch (Azure.RequestFailedException ex)
+        {
+            _logger.LogError(ex, "Azure error during keep original card for player {PlayerName} in room {RoomCode}", 
                 playerName, roomCode);
             throw;
         }
