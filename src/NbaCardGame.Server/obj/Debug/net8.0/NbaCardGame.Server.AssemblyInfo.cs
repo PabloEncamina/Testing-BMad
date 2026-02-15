@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NbaCardGame.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca092c9709650cf609e25a8a6452ca83d3a97d4b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87f9b188bf277700f5cd9527b0255706a6fe8e8f")]
 [assembly: System.Reflection.AssemblyProductAttribute("NbaCardGame.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NbaCardGame.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
